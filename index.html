@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="image/download.png" type="image/png">
+  <title>MY PROFILE 【@SHØJI】</title>
+  <style>
+    body {
+      background-color: #101010;
+      color: #ccffcc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .overprofile{
+      border: 2px solid #39ff14;
+      border-radius: 12px;
+    }
+
+    .profile {
+      background-color: #1a1a1a;
+      border: 2px solid #39ff14;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .profile h1 {
+      margin-top: 0;
+      color: #39ff14;
+    }
+
+    .profile p {
+      margin: 5px 0;
+    }
+
+    .top {
+      text-align: center;
+      color: #39ff14;
+      font-size: 50px;
+      margin-top: 20px;
+    }
+    
+    .center {
+      text-align: center;
+    }
+
+    .center img {
+      display: inline-block;
+      width: 60%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .account-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .school-account,
+    .private-account {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .account-section h1 {
+      text-align: left;
+      padding-left: 30px;
+      color: #39ff14;
+    }
+
+    .account-section .center {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .account-section {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .account-section h1 {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- プロフィールセクション -->
+  <div class="profile">
+    <h1>NAME: @SHØJI</h1>
+    <p><strong>職業:</strong> IT科高校生 </p>
+    <p><strong>特技:</strong> Kali Linux・WEB開発・効率化ツール開発</p>
+    <p><strong>好物:</strong> Coffee・ラーメン</p>
+    <p><strong>使用言語:</strong> Python, PHP, TypeScript, JavaScript, HTML, CSS など</p>
+    <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）・情報システム部</p>
+  </div>
+
+  <div class="overprofile">
+  <!-- トップ画像 -->
+  <div class="center">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTNieXBla3lsdXB2Nzk0cjNhZnIwMmg3MHU3MnkwNmswbHM1ZWI0cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9dHM/qEqiI3Oq7vBkoE236M/giphy.gif" alt="Banner">
+  </div>
+
+  <h1 class="top">MY ITEM</h1>
+
+  <div class="center">
+    <img src="https://skillicons.dev/icons?i=kali,php,python,java,typescript,js,html,css,androidstudio" alt="Skill Icons"><br>
+    <img src="https://skillicons.dev/icons?i=vscode,vue,react,vite,git,npm,github,nodejs,nextjs" alt="Dev Tools">
+  </div>
+
+  <!-- 横並びセクション -->
+  <div class="account-section">
+
+    <!-- SCHOOL ACCOUNT -->
+    <div class="school-account">
+      <h1>MY SCHOOL ACCOUNT</h1>
+      <div class="center">
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=shoji1021&theme=chartreuse_dark" alt="Profile Details"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=shoji1021&theme=chartreuse_dark" alt="Repos Per Language"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=shoji1021&theme=chartreuse_dark" alt="Most Commit Language"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/stats?username=shoji1021&theme=chartreuse_dark" alt="Stats"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=shoji1021&theme=chartreuse_dark&utcOffset=8" alt="Productive Time"><br>
+      </div>
+    </div>
+
+    <!-- PRIVATE ACCOUNT -->
+    <div class="private-account">
+      <h1>MY PRIVATE ACCOUNT</h1>
+      <div class="center">
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=shojimasat1021&theme=chartreuse_dark" alt="Private Profile Details"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=shojimasat1021&theme=chartreuse_dark" alt="Repos Per Language"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=shojimasat1021&theme=chartreuse_dark" alt="Most Commit Language"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/stats?username=shojimasat1021&theme=chartreuse_dark" alt="Stats"><br>
+        <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=shojimasat1021&theme=chartreuse_dark&utcOffset=8" alt="Productive Time"><br>
+      </div>
+    </div>
+
+  </div>
+
+  </div>
+</body>
+</html>
