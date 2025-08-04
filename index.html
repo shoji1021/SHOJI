@@ -71,6 +71,28 @@
       min-width: 300px;
     }
 
+    /* CSS 追加 */
+.profile {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.profile-info {
+  flex: 1;
+}
+.profile-icon {
+  flex-shrink: 0;
+}
+.profile-icon img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #39ff14;
+}
+
+
     .account-section h1 {
       text-align: left;
       padding-left: 30px;
@@ -97,6 +119,7 @@
 
   <!-- プロフィールセクション -->
   <div class="profile">
+  <div class="profile-info">
     <h1>NAME: @SHØJI</h1>
     <p><strong>Github:</strong><a href="https://github.com/shoji1021"> <u>https://github.com/shoji1021</u></a></p>
     <p><strong>職業:</strong> IT科高校生 </p>
@@ -105,6 +128,10 @@
     <p><strong>使用言語:</strong> Python, PHP, TypeScript, JavaScript, HTML, CSS など</p>
     <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）・情報システム部</p>
   </div>
+  <div class="profile-icon">
+    <img src="image/download.png" alt="Profile Icon">
+  </div>
+</div>
 
   <div class="overprofile">
   <!-- トップ画像 -->
