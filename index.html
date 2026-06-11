@@ -11,7 +11,33 @@
       color: #ccffcc;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       padding: 20px;
+      margin: 0; /* 追加: 余白リセット */
+      position: relative; /* 追加: 背景キャンバスとの配置用 */
     }
+
+    /* --- 追加: マトリックス背景用 --- */
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      opacity: 0.15; /* 濃すぎないように調整 */
+    }
+
+    /* --- 追加: スクロールアニメーション用 --- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 既存のスタイル */
     a {
       color: #ccffcc;
       text-decoration: none;
@@ -22,19 +48,21 @@
     }
 
     .overprofile {
-      background-color: #1a1a1a;
+      background-color: rgba(26, 26, 26, 0.01); /* 0.8から0.4へ変更（数値を小さくするほど透明になります） */
       border: 2px solid #39ff14;
       border-radius: 12px;
       padding-bottom: 20px;
+      backdrop-filter: blur(2px); /* 5pxから2pxへ変更（ぼかしを弱くする） */
     }
 
     /* プロフィールと成果物共通のスタイル */
     .profile, .works {
-      background-color: #1a1a1a;
+      background-color: rgba(26, 26, 26, 0.01); /* ここも0.4に変更 */
       border: 2px solid #39ff14;
       border-radius: 12px;
       padding: 20px;
       margin-bottom: 20px;
+      backdrop-filter: blur(2px); /* ここも2pxに変更 */
     }
 
     /* --- PROFILE STYLES --- */
@@ -74,15 +102,23 @@
       margin: 5px 0;
     }
 
-    /* --- 今日のひとこと用のスタイル (追加) --- */
+    /* --- 今日のひとこと --- */
     .todays-word-box {
       margin-top: 15px;
       padding: 10px;
       border: 1px dashed #39ff14;
-      background-color: #000;
+      background-color: rgba(0, 0, 0, 0.7);
       color: #39ff14;
       font-family: 'Courier New', Courier, monospace;
       position: relative;
+      /* 追加: 常に光るパルスアニメーション */
+      box-shadow: 0 0 5px rgba(57, 255, 20, 0.2);
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 5px rgba(57, 255, 20, 0.2); }
+      100% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.6); }
     }
     
     .todays-word-label {
@@ -98,11 +134,10 @@
     #todays-word-text {
       font-size: 1.1em;
       display: block;
-      min-height: 1.5em; /* 読み込み中のガタツキ防止 */
+      min-height: 1.5em;
     }
-    /* -------------------------------------- */
 
-    /* --- WORKS (成果物) STYLES --- */
+    /* --- WORKS --- */
     .works h1 {
       color: #39ff14;
       margin-top: 0;
@@ -118,7 +153,7 @@
     }
 
     .work-card {
-      background-color: #101010;
+      background-color: rgba(16, 16, 16, 0.8);
       border: 1px solid #39ff14;
       border-radius: 8px;
       padding: 15px;
@@ -129,8 +164,8 @@
     }
 
     .work-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+      transform: translateY(-5px) scale(1.02); /* 変更: ホバー時に少し大きく */
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
     }
 
     .work-card h3 {
@@ -171,12 +206,14 @@
       padding: 8px 15px;
       border-radius: 4px;
       font-weight: bold;
+      transition: all 0.3s ease;
     }
     
     .work-link:hover {
       background-color: #39ff14;
       color: #101010;
       text-decoration: none;
+      box-shadow: 0 0 10px #39ff14; /* 追加: ボタン発光 */
     }
 
     /* --- COMMON STYLES --- */
@@ -187,7 +224,6 @@
       margin-top: 20px;
     }
 
-
     .center {
       text-align: center;
     }
@@ -197,6 +233,11 @@
       width: 60%;
       height: auto;
       margin-bottom: 10px;
+      transition: transform 0.3s;
+    }
+    
+    .center img:hover {
+      transform: scale(1.05); /* 追加: 画像ホバー時の動き */
     }
 
     .account-section {
@@ -220,32 +261,24 @@
       color: #39ff14;
     }
 
-    .account-section .center {
-      text-align: center;
-    }
-
     /* --- RESPONSIVE --- */
     @media (max-width: 768px) {
       .account-section {
         flex-direction: column;
         align-items: center;
       }
-
       .account-section h1 {
         text-align: center;
         padding-left: 0;
       }
-
       .profile {
         flex-direction: column;
         align-items: center;
       }
-
       .profile-icon {
         max-width: 150px;
         margin-top: 10px;
       }
-      
       .center img {
         width: 90%;
       }
@@ -253,10 +286,11 @@
   </style>
 </head>
 <body>
-  <div class="profile">
+  <canvas id="matrix"></canvas>
+
+  <div class="profile fade-in">
     <div class="profile-info">
       <h1>Name: @SHØJI</h1>
-      
       
       <div class="todays-word-box">
         <span class="todays-word-label">今日の一言</span>
@@ -270,23 +304,20 @@
       <p><strong>職業:</strong> IT科高校生 </p>
       <p><strong>特技:</strong> Offensive Security・WEB開発・効率化ツール開発</p>
       <p><strong>好物:</strong> Coffee・ラーメン</p>
-      <p><strong>使用言語:</strong> Python, Java,
- Rust, PHP, TypeScript, JavaScript, HTML, CSS など</p>
+      <p><strong>使用言語:</strong> Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など</p>
       <p><strong>好きなOS:</strong> Kali Linux </p>
-      <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）<br>      情報システム部（2代目部長）</p>
+      <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）<br> 情報システム部（2代目部長）</p>
     </div>
     <div class="profile-icon">
       <img src="image/download.png" alt="Profile Icon">
     </div>
   </div>
 
-  
-
-  <div class="works">
+  <div class="works fade-in">
     <h1 class="tops">MY WORKS</h1>
     <div class="works-grid">
       
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>RubyTech</h3>
         <p>Rubyをブロックで学ぶための学習コンテンツ。</p>
         <div class="work-tags">
@@ -296,7 +327,7 @@
         <a href="https://rubycon.pages.dev/" target="_blank" class="work-link">View Site</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>SENDMAIL Tool</h3>
         <p>動作検知メール送信ツール。<br>Ver0.1 (exe形式)</p>
         <div class="work-tags">
@@ -306,7 +337,7 @@
         <a href="https://github.com/shoji1021/SENDMAIL/releases/download/Ver0.1/sendmail.exe" class="work-link">Download</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>SENDMAIL-WEB</h3>
         <p>動作検知メール送信Webアプリ。</p>
         <div class="work-tags">
@@ -316,7 +347,7 @@
         <a href="https://shoji.pgw.jp/" class="work-link">View Site</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>Secure Chat</h3>
         <p>安全なチャットアプリ。<br>チャット内容の暗号化</p>
         <div class="work-tags">
@@ -328,7 +359,7 @@
         <a href="https://github.com/shoji1021/Release/releases/download/Ver.5/SecureChat.apk" class="work-link">Download(APK)</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>GPS ToDo</h3>
         <p>位置連動忘れ物チェック。</p>
         <div class="work-tags">
@@ -338,7 +369,7 @@
         <a href="https://gps-1hf.pages.dev/" target="_blank" class="work-link">View Site</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>Snake Game</h3>
         <p>GitHub Pagesで公開中のクラシックなスネークゲーム。</p>
         <div class="work-tags">
@@ -349,7 +380,7 @@
         <a href="https://shoji1021.github.io/Snake-Game/" target="_blank" class="work-link">Play Game</a>
       </div>
 
-      <div class="work-card">
+      <div class="work-card fade-in">
         <h3>Digital Clock</h3>
         <p>時間によって背景色が変わるデジタル時計。</p>
         <div class="work-tags">
@@ -362,25 +393,23 @@
     </div>
   </div>
 
-  <div class="overprofile">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
-  <img style="width: 100%;" alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
-</picture>
-
-   
+  <div class="overprofile fade-in">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
+      <img style="width: 100%;" alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
+    </picture>
 
     <h1 class="top">MY ITEM</h1>
 
     <div class="center">
-      <img src="https://skillicons.dev/icons?i=kali,php,python,java,rust,typescript,js,html,css,dart,kotlin,firebase" alt="Skill Icons"><br>
-      <img src="https://skillicons.dev/icons?i=windows,vscode,androidstudio,vue,react,vite,npm,git,github,nodejs,nextjs,raspberrypi" alt="Dev Tools">
+      <img src="https://skillicons.dev/icons?i=kali,php,python,java,rust,typescript,js,html,css,dart,kotlin,firebase" alt="Skill Icons" class="fade-in"><br>
+      <img src="https://skillicons.dev/icons?i=windows,vscode,androidstudio,vue,react,vite,npm,git,github,nodejs,nextjs,raspberrypi" alt="Dev Tools" class="fade-in">
     </div>
 
     <div class="account-section">
 
-      <div class="school-account">
+      <div class="school-account fade-in">
         <h1>MY SCHOOL ACCOUNT</h1>
         <div class="center">
           <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=shoji1021&theme=chartreuse_dark" alt="Profile Details"><br>
@@ -391,7 +420,7 @@
         </div>
       </div>
 
-      <div class="private-account">
+      <div class="private-account fade-in">
         <h1>MY PRIVATE ACCOUNT</h1>
         <div class="center">
           <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=shojimasat1021&theme=chartreuse_dark" alt="Private Profile Details"><br>
@@ -406,7 +435,7 @@
   </div>
 
   <script>
-    // ↓↓ ここにGASのデプロイURLを貼り付けてください ↓↓
+    // --- 既存のGAS API連携 ---
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwLgkz0OQvW5yMJ2loqVfHsxwBLAAD6_pH_HGROmXOLY_WcCo2Tt7rCmDu-0tNj7P0YOA/exec";
 
     async function fetchTodaysWord() {
@@ -414,8 +443,6 @@
       try {
         const response = await fetch(GAS_API_URL);
         const data = await response.json();
-        
-        // テキストを更新
         if (data.text) {
           displayElement.textContent = data.text;
         } else {
@@ -427,8 +454,76 @@
       }
     }
 
-    // ページ読み込み時に実行
-    window.addEventListener('DOMContentLoaded', fetchTodaysWord);
+    // --- 追加: マトリックス背景アニメーション ---
+    function initMatrix() {
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // 降らせる文字（01のバイナリやカタカナなどを混ぜるとよりそれっぽくなります）
+      const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const fontSize = 16;
+      const columns = canvas.width / fontSize;
+      const drops = [];
+
+      for (let x = 0; x < columns; x++) {
+        drops[x] = 1;
+      }
+
+      function draw() {
+        // 少しずつ暗く塗りつぶすことで軌跡を残す
+        ctx.fillStyle = 'rgba(16, 16, 16, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#39ff14'; // ネオングリーン
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = letters.charAt(Math.floor(Math.random() * letters.length));
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+      setInterval(draw, 33);
+
+      // ウィンドウサイズ変更時にキャンバスサイズを再設定
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+
+    // --- 追加: スクロールフェードイン (Intersection Observer) ---
+    function initScrollAnimation() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            // 一度表示されたら監視を解除したい場合は以下のコメントアウトを外す
+            // observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1 // 要素が10%見えたら発火
+      });
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // ページ読み込み時に全て実行
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchTodaysWord();
+      initMatrix();
+      initScrollAnimation();
+    });
   </script>
 </body>
 </html>
