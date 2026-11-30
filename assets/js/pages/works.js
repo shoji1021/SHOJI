@@ -141,7 +141,9 @@ async function initRepos() {
   const render = () => {
     rows.replaceChildren(...[...repos].sort(SORTERS[sortKey]).map((repo) => el('tr', {},
       el('td', {},
-        el('span', { class: 'repo-name' }, el('a', { href: repo.url, target: '_blank', rel: 'noopener' }, repo.name)),
+        el('span', { class: 'repo-name' }, String(repo.url).startsWith('https://github.com/')
+          ? el('a', { href: repo.url, target: '_blank', rel: 'noopener' }, repo.name)
+          : repo.name),
         repo.desc ? el('span', { class: 'repo-desc', text: repo.desc }) : null),
       el('td', {}, repo.lang ? [el('span', { class: 'lang-dot', 'aria-hidden': 'true' }), repo.lang] : '-'),
       el('td', { class: 'num', text: String(repo.stars) }),

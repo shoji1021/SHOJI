@@ -2,7 +2,7 @@
  * main.js — 全ページ共通の入口
  * 演出の初期化、キーボードショートカット、隠し要素、ページごとのスクリプトの読み込みを担当します。
  */
-import { SHOJI, el, isTyping, unmask } from './lib/util.js';
+import { SHOJI, el, isTyping, unmask, store } from './lib/util.js';
 import { initReveal, initScramble, initTilt, initReticle, glitch } from './lib/fx.js';
 import { initStatusLine } from './lib/statusline.js';
 import { initScreensaver, startScreensaver } from './lib/screensaver.js';
@@ -64,8 +64,21 @@ async function runAction(action) {
   }
 }
 
+/*
+ * t や g のような「1 文字だけのショートカット」は、音声入力や支援技術の操作とぶつかることがあるので、無効にできるようにしておく。
+ * （Ctrl/⌘+K は修飾キーつきなので常に有効）
+ */
+const singleKeysEnabled = () => store.get('keys', 'on') !== 'off';
+
 function showShortcuts() {
   if (document.querySelector('.shortcuts-dialog')) return;
+  const toggle = el('button', { class: 'btn btn--quiet btn--small', type: 'button' });
+  const renderToggle = () => {
+    toggle.textContent = singleKeysEnabled() ? '1 文字のショートカットを無効にする' : '1 文字のショートカットを有効にする';
+  };
+  toggle.addEventListener('click', () => { store.set('keys', singleKeysEnabled() ? 'off' : 'on'); renderToggle(); });
+  renderToggle();
+
   const dialog = el('dialog', { class: 'modal shortcuts-dialog', 'aria-labelledby': 'shortcuts-title' },
     el('div', { class: 'modal__body' },
       el('h2', { id: 'shortcuts-title', text: 'キーボードショートカット' }),
@@ -73,8 +86,10 @@ function showShortcuts() {
         el('tbody', {}, SHORTCUTS.map(([keys, label]) => el('tr', {},
           el('th', { scope: 'row' }, keys.flatMap((key, index) => (index ? [' ', el('kbd', { text: key })] : [el('kbd', { text: key })]))),
           el('td', { text: label }))))),
+      el('p', { class: 'muted', text: 'Ctrl+K（⌘K）以外の 1 文字のキーは、ここで無効にできます。設定はこのブラウザに保存されます。' }),
       el('div', { class: 'btn-row' },
-        el('button', { class: 'btn', type: 'button', autofocus: true, onclick: () => dialog.close() }, '閉じる'))));
+        el('button', { class: 'btn', type: 'button', autofocus: true, onclick: () => dialog.close() }, '閉じる'),
+        toggle)));
   dialog.addEventListener('close', () => dialog.remove());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   document.body.append(dialog);
@@ -97,6 +112,7 @@ function initShortcuts() {
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (isTyping(event.target) || document.querySelector('dialog[open]')) return;
+    if (!singleKeysEnabled()) return;
 
     if (goArmed) {
       goArmed = false;

@@ -2,7 +2,7 @@
  * screensaver.js — 雨を眺めるモード
  * しばらく操作がないと、内容が薄くなって背景の雨が前に出てくる。何か操作するとすぐ戻る。
  */
-import { el, reducedMotion, unmask } from './util.js';
+import { el, reducedMotion, unmask, isTyping } from './util.js';
 import { unlock } from './game.js';
 
 const IDLE_MS = 90 * 1000;
@@ -58,9 +58,16 @@ export const isScreensaverActive = () => active;
 export function initScreensaver({ auto }) {
   const allowAuto = auto && !reducedMotion();
 
+  // 自動で始めてよい状況か（背景の動きを止めている人、何かを開いている・入力している最中の人には始めない）
+  const mayStart = () => !root.classList.contains('rain-off') &&
+    !document.querySelector('dialog[open], .term-overlay.is-open') &&
+    !isTyping();
+
   const arm = () => {
     clearTimeout(idleTimer);
-    if (allowAuto && !document.hidden) idleTimer = setTimeout(startScreensaver, IDLE_MS);
+    if (allowAuto && !document.hidden) {
+      idleTimer = setTimeout(() => { if (mayStart()) startScreensaver(); else arm(); }, IDLE_MS);
+    }
   };
 
   const onActivity = (event) => {

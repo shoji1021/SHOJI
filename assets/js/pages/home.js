@@ -34,6 +34,7 @@ async function loadFeaturedWorks() {
   } catch (error) {
     grid.append(el('p', { class: 'muted', text: '作品を読み込めませんでした。下のボタンから一覧をご覧ください。' }));
   }
+  grid.classList.add('is-loaded'); // 読み込み待ちのあいだ確保していた高さを解放する
 }
 
 /* GitHub の最近の公開アクティビティ */

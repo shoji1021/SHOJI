@@ -77,8 +77,8 @@
       <form class="contact-form" id="contact-form" novalidate>
         <div class="notice notice--error" id="form-errors" role="alert" tabindex="-1" hidden></div>
 
-        <fieldset class="field fieldset" id="field-category" role="radiogroup" aria-describedby="error-category">
-          <legend class="field__label">ご依頼の種類 <span class="badge badge--required">必須</span></legend>
+        <fieldset class="field fieldset" id="field-category" role="radiogroup" aria-labelledby="legend-category" aria-describedby="error-category">
+          <legend class="field__label" id="legend-category">ご依頼の種類 <span class="badge badge--required">必須</span></legend>
           <div class="radio-row">
             <label class="radio"><input type="radio" id="f-category-web" name="category" value="web"><span>Web制作・Web開発</span></label>
             <label class="radio"><input type="radio" id="f-category-tool" name="category" value="tool"><span>ツール開発・効率化</span></label>

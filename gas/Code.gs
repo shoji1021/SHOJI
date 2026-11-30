@@ -40,7 +40,7 @@ var COLUMNS = ['受付番号', '受付日時', '対応状況', 'お名前（本�
   'ご依頼の種類', 'ご依頼内容', '参考URL', 'ご予算・希望納期', 'メモ（自分用）', '状況の更新日時'];
 var COL = { TICKET: 1, RECEIVED: 2, STATUS: 3, NAME: 4, EMAIL: 5, ORG: 6, CATEGORY: 7, MESSAGE: 8, URL: 9, BUDGET: 10, MEMO: 11, UPDATED: 12 };
 var STATUS_CODES = { '未対応': 'new', '確認済み': 'read', '対応中': 'in_progress', '完了': 'done', '見送り': 'declined' };
-var DATE_FORMAT = 'yyyy-MM-dd HH:mm:ss';
+var DATE_FORMAT = 'yyyy-mm-dd hh:mm:ss'; // スプレッドシートの表示形式（月と分はどちらも mm。位置で判別される）
 
 var TICKET_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 var TICKET_PATTERN = /^REQ-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/;
