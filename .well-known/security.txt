@@ -1,0 +1,11 @@
+# このサイト (shoji.pages.dev) の不具合や脆弱性を見つけた方は、下の連絡先までお知らせください。
+# If you find a security issue on this site, please let me know.
+
+Contact: https://x.com/i_amshoji_1021
+Contact: https://shoji.pages.dev/contact/
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: ja, en
+Canonical: https://shoji.pages.dev/.well-known/security.txt
+
+# ここまで読んでくれた人へ。
+# 53484f4a497b723334645f7468335f73336375723174795f7478747d

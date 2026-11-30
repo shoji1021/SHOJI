@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY LAB | @SHØJI</title>
+  <meta name="description" content="ブラウザの中だけで動く小道具。Base64 などの変換、ハッシュ計算、パスワード診断、JWT デコード、ブラウザが送っている情報の確認。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/lab/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MY LAB | @SHØJI">
+  <meta property="og:description" content="ブラウザの中だけで動く小道具。変換・ハッシュ・パスワード診断・JWT デコード。">
+  <meta property="og:url" content="https://shoji.pages.dev/lab/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="lab">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="top" data-scramble>MY LAB</h1>
+      <p class="panel__lead">ブラウザの中だけで動く小道具です。入力した内容は、どこにも送信も保存もされません。</p>
+      <noscript><p class="notice notice--warn">この小道具は JavaScript で動いています。JavaScript を有効にしてご利用ください。</p></noscript>
+
+      <div class="tabs" role="tablist" aria-label="道具を選ぶ">
+        <button class="toggle" type="button" role="tab" id="tab-codec" aria-controls="panel-codec" aria-selected="true">変換</button>
+        <button class="toggle" type="button" role="tab" id="tab-hash" aria-controls="panel-hash" aria-selected="false" tabindex="-1">ハッシュ</button>
+        <button class="toggle" type="button" role="tab" id="tab-password" aria-controls="panel-password" aria-selected="false" tabindex="-1">パスワード診断</button>
+        <button class="toggle" type="button" role="tab" id="tab-jwt" aria-controls="panel-jwt" aria-selected="false" tabindex="-1">JWT デコード</button>
+        <button class="toggle" type="button" role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1">ブラウザ情報</button>
+      </div>
+
+      <!-- ===== 変換 ===== -->
+      <div class="tabpanel" role="tabpanel" id="panel-codec" aria-labelledby="tab-codec" tabindex="0">
+        <p class="muted">文字列を別の表現に変えたり、元に戻したりします。「結果を入力に移す」を使うと、変換を重ねがけできます。</p>
+        <div class="field">
+          <label class="field__label" for="codec-input">入力</label>
+          <textarea class="textarea input--mono" id="codec-input" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <div class="lab-controls">
+          <label class="visually-hidden" for="codec-type">変換の方式</label>
+          <select class="select" id="codec-type">
+            <option value="base64">Base64</option>
+            <option value="url">URL エンコード</option>
+            <option value="hex">16進数 (Hex)</option>
+            <option value="binary">2進数</option>
+            <option value="rot13">ROT13</option>
+            <option value="html">HTML エスケープ</option>
+          </select>
+          <button class="btn" type="button" id="codec-encode">エンコードする</button>
+          <button class="btn" type="button" id="codec-decode">デコードする</button>
+        </div>
+        <p class="field__error" id="codec-error" role="alert" hidden></p>
+        <div class="field">
+          <label class="field__label" for="codec-output">結果</label>
+          <textarea class="textarea input--mono" id="codec-output" rows="5" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--small" type="button" id="codec-swap">結果を入力に移す</button>
+          <button class="btn btn--small btn--quiet" type="button" data-copy="#codec-output">結果をコピー</button>
+        </div>
+      </div>
+
+      <!-- ===== ハッシュ ===== -->
+      <div class="tabpanel" role="tabpanel" id="panel-hash" aria-labelledby="tab-hash" tabindex="0" hidden>
+        <p class="muted">入力した文字列（UTF-8）のハッシュ値を計算します。1 文字でも違うと、まったく別の値になります。</p>
+        <div class="field">
+          <label class="field__label" for="hash-input">入力</label>
+          <textarea class="textarea input--mono" id="hash-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <dl class="kv-list" id="hash-output">
+          <div><dt>SHA-1</dt><dd data-hash="SHA-1">-</dd></div>
+          <div><dt>SHA-256</dt><dd data-hash="SHA-256">-</dd></div>
+          <div><dt>SHA-384</dt><dd data-hash="SHA-384">-</dd></div>
+          <div><dt>SHA-512</dt><dd data-hash="SHA-512">-</dd></div>
+        </dl>
+      </div>
+
+      <!-- ===== パスワード診断 ===== -->
+      <div class="tabpanel" role="tabpanel" id="panel-password" aria-labelledby="tab-password" tabindex="0" hidden>
+        <p class="muted">総当たりで破るのにかかる時間の目安を出します。計算はこのページの中だけで行い、入力はどこにも送りません。それでも、いま実際に使っているパスワードは入れないのが安全です。</p>
+        <div class="field">
+          <label class="field__label" for="password-input">試したいパスワード</label>
+          <div class="lab-inline">
+            <input class="input input--mono" id="password-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="btn" type="button" id="password-toggle" aria-pressed="false">表示する</button>
+          </div>
+        </div>
+        <div class="strength" id="password-result" data-score="0">
+          <div class="strength__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="strength__label" id="password-label" role="status">入力すると診断します</p>
+          <dl class="kv-list">
+            <div><dt>文字数</dt><dd id="password-length">-</dd></div>
+            <div><dt>推定の強さ</dt><dd id="password-entropy">-</dd></div>
+            <div><dt>ログイン画面への総当たり（毎秒 10 回）</dt><dd id="password-online">-</dd></div>
+            <div><dt>流出したハッシュへの総当たり（毎秒 100 億回）</dt><dd id="password-offline">-</dd></div>
+          </dl>
+          <ul class="strength__findings" id="password-findings"></ul>
+        </div>
+        <p class="muted">あくまで目安です。実際の安全性は、使い回しや過去の流出の有無にも左右されます。</p>
+      </div>
+
+      <!-- ===== JWT デコード ===== -->
+      <div class="tabpanel" role="tabpanel" id="panel-jwt" aria-labelledby="tab-jwt" tabindex="0" hidden>
+        <p class="muted">JWT のヘッダーとペイロードは暗号化されておらず、誰でも読めます。それを確かめる道具です。署名の検証はしません。</p>
+        <div class="field">
+          <label class="field__label" for="jwt-input">JWT</label>
+          <textarea class="textarea input--mono" id="jwt-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="eyJhbGciOi..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--small" type="button" id="jwt-sample">サンプルを入れる</button>
+        </div>
+        <p class="field__error" id="jwt-error" role="alert" hidden></p>
+        <div class="split jwt-result" id="jwt-result" hidden>
+          <div>
+            <h3>ヘッダー</h3>
+            <pre><code id="jwt-header"></code></pre>
+          </div>
+          <div>
+            <h3>ペイロード</h3>
+            <pre><code id="jwt-payload"></code></pre>
+          </div>
+        </div>
+        <ul class="strength__findings" id="jwt-times"></ul>
+      </div>
+
+      <!-- ===== ブラウザ情報 ===== -->
+      <div class="tabpanel" role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" tabindex="0" hidden>
+        <p class="muted">サイトを開くだけで相手に伝わる情報の一覧です。このページは表示するだけで、保存も送信もしません。</p>
+        <dl class="kv-list" id="browser-info"></dl>
+      </div>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

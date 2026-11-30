@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CONTACT お仕事のご依頼 | @SHØJI</title>
+  <meta name="description" content="@SHØJI へのお仕事のご依頼・ご相談フォーム。Web制作・Web開発、ツール開発・効率化のご相談を受け付けています。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/contact/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CONTACT お仕事のご依頼 | @SHØJI">
+  <meta property="og:description" content="@SHØJI へのお仕事のご依頼・ご相談フォーム。">
+  <meta property="og:url" content="https://shoji.pages.dev/contact/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="contact">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="top" data-scramble>CONTACT</h1>
+      <p class="panel__lead">お仕事のご依頼・ご相談は、このページのフォームからお送りください。内容を確認のうえ、メールでご連絡します。</p>
+
+      <div class="split">
+        <div>
+          <h2 class="section-title">受け付けているご依頼</h2>
+          <!-- 受け付ける種類を変えるときは、下の一覧・フォームの選択肢・assets/js/lib/validate.js・gas/Code.gs の 4 か所をそろえてください -->
+          <dl class="accept-list">
+            <div><dt>Web制作・Web開発</dt><dd>Web サイトや Web アプリの制作・改修。</dd></div>
+            <div><dt>ツール開発・効率化</dt><dd>作業を自動化・効率化するツールの開発。</dd></div>
+            <div><dt>その他・まずは相談</dt><dd>「こういうことは頼める？」という段階のご相談。</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 class="section-title">ご依頼の流れ</h2>
+          <ol class="flow">
+            <li>下のフォームから内容を送信</li>
+            <li>内容を確認し、メールでご連絡</li>
+            <li>内容・納期・費用のご相談</li>
+            <li>制作</li>
+            <li>納品</li>
+          </ol>
+          <p class="muted">※ 流れは一例です。ご依頼の内容によって変わります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="request" data-reveal aria-labelledby="request-title">
+      <h2 class="section-title" id="request-title">依頼フォーム</h2>
+      <ul class="notes">
+        <li>お名前（本名）とメールアドレスは必須です。ハンドルネームや匿名でのご依頼はお受けしていません。</li>
+        <li>営業・勧誘のご連絡には、お返事できない場合があります。</li>
+      </ul>
+
+      <noscript><p class="notice notice--warn">このフォームの送信には JavaScript が必要です。お手数ですが JavaScript を有効にするか、X (@i_amshoji_1021) からご連絡ください。</p></noscript>
+      <div id="form-notice"></div>
+
+      <ol class="steps" id="steps" aria-label="送信までの手順">
+        <li data-step="edit" aria-current="step">入力</li>
+        <li data-step="confirm">確認</li>
+        <li data-step="done">完了</li>
+      </ol>
+
+      <!-- ===== 手順 1: 入力 ===== -->
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="notice notice--error" id="form-errors" role="alert" tabindex="-1" hidden></div>
+
+        <fieldset class="field fieldset" id="field-category" role="radiogroup" aria-labelledby="legend-category" aria-describedby="error-category">
+          <legend class="field__label" id="legend-category">ご依頼の種類 <span class="badge badge--required">必須</span></legend>
+          <div class="radio-row">
+            <label class="radio"><input type="radio" id="f-category-web" name="category" value="web"><span>Web制作・Web開発</span></label>
+            <label class="radio"><input type="radio" id="f-category-tool" name="category" value="tool"><span>ツール開発・効率化</span></label>
+            <label class="radio"><input type="radio" id="f-category-other" name="category" value="other"><span>その他・まずは相談</span></label>
+          </div>
+          <p class="field__error" id="error-category" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="f-name">お名前（本名） <span class="badge badge--required">必須</span></label>
+          <p class="field__hint" id="hint-name">フルネームでご記入ください。</p>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="hint-name error-name">
+          <p class="field__error" id="error-name" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-email">メールアドレス <span class="badge badge--required">必須</span></label>
+          <p class="field__hint" id="hint-email">お返事はこのアドレス宛てにお送りします。</p>
+          <input class="input input--mono" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="hint-email error-email email-suggest">
+          <p class="field__hint" id="email-suggest" hidden></p>
+          <p class="field__error" id="error-email" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-organization">会社名・所属 <span class="badge badge--optional">任意</span></label>
+          <input class="input" id="f-organization" name="organization" type="text" autocomplete="organization" aria-describedby="error-organization">
+          <p class="field__error" id="error-organization" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-url">参考 URL <span class="badge badge--optional">任意</span></label>
+          <p class="field__hint" id="hint-url">改修したいサイトや、イメージに近いサイトがあればご記入ください。</p>
+          <input class="input input--mono" id="f-url" name="url" type="url" inputmode="url" placeholder="https://" autocapitalize="off" spellcheck="false" aria-describedby="hint-url error-url">
+          <p class="field__error" id="error-url" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-budget">ご予算・希望納期 <span class="badge badge--optional">任意</span></label>
+          <p class="field__hint" id="hint-budget">決まっていれば、わかる範囲でご記入ください。</p>
+          <input class="input" id="f-budget" name="budget" type="text" aria-describedby="hint-budget error-budget">
+          <p class="field__error" id="error-budget" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-message">ご依頼内容 <span class="badge badge--required">必須</span></label>
+          <p class="field__hint" id="hint-message">「こういうことは頼めますか？」という段階でも構いません。</p>
+          <textarea class="textarea" id="f-message" name="message" rows="8" required aria-describedby="hint-message message-count error-message"></textarea>
+          <p class="field__count" id="message-count">0 / 4000 文字</p>
+          <p class="field__error" id="error-message" hidden></p>
+        </div>
+
+        <!-- 人には見えない入力欄。自動送信プログラムだけが埋めるので、埋まっていたら受け付けない。 -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="f-hp">この欄は空のままにしてください</label>
+          <input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field" id="field-consent">
+          <label class="check">
+            <input type="checkbox" id="f-consent" name="consent" required aria-describedby="error-consent">
+            <span><a href="/privacy/" target="_blank" rel="noopener">個人情報の取り扱い</a>（新しいタブで開きます）を読み、同意します <span class="badge badge--required">必須</span></span>
+          </label>
+          <p class="field__error" id="error-consent" hidden></p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--solid" type="submit" id="to-confirm">入力内容を確認する</button>
+        </div>
+      </form>
+
+      <!-- ===== 手順 2: 確認 ===== -->
+      <div class="contact-confirm" id="contact-confirm" hidden>
+        <h3 id="confirm-title" tabindex="-1">この内容で送信します</h3>
+        <p class="muted">まだ送信されていません。内容を確かめて、よければ「この内容で送信する」を押してください。</p>
+        <dl class="kv-list" id="confirm-list"></dl>
+        <div class="send-log" id="send-log" role="status" aria-live="polite" hidden></div>
+        <div class="notice notice--error" id="send-error" role="alert" hidden></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="back-to-edit">修正する</button>
+          <button class="btn btn--solid" type="button" id="send">この内容で送信する</button>
+        </div>
+      </div>
+
+      <!-- ===== 手順 3: 完了 ===== -->
+      <div class="contact-done" id="contact-done" hidden>
+        <h3 id="done-title" tabindex="-1">受け付けました</h3>
+        <p>ご依頼ありがとうございます。内容を確認のうえ、<strong id="done-email"></strong> 宛てにメールでご連絡します。</p>
+        <div class="receipt">
+          <p class="receipt__label">受付番号</p>
+          <p class="receipt__ticket" id="done-ticket"></p>
+          <button class="btn btn--small" type="button" id="copy-ticket">受付番号をコピー</button>
+        </div>
+        <p>この番号を使うと、下の「ご依頼の状況を確認する」で対応の進み具合を確認できます。あとから再表示はできないので、控えておいてください。</p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="check-now">状況を確認する</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="status" data-reveal aria-labelledby="status-title">
+      <h2 class="section-title" id="status-title">ご依頼の状況を確認する</h2>
+      <p>送信後に表示された受付番号を入力すると、対応の進み具合を確認できます。</p>
+      <form class="lab-inline status-form" id="status-form" novalidate>
+        <label class="visually-hidden" for="status-ticket">受付番号</label>
+        <input class="input input--mono" id="status-ticket" type="text" placeholder="REQ-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn" type="submit" id="status-submit">状況を確認する</button>
+      </form>
+      <div class="recent-tickets" id="recent-tickets" hidden></div>
+      <div class="status-result" id="status-result" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

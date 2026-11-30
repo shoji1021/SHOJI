@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>このサイトについて | @SHØJI</title>
+  <meta name="description" content="このサイトの仕組み、キーボードショートカット、使わせてもらっている素材、更新履歴。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/colophon/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="このサイトについて | @SHØJI">
+  <meta property="og:description" content="このサイトの仕組み、キーボードショートカット、使わせてもらっている素材、更新履歴。">
+  <meta property="og:url" content="https://shoji.pages.dev/colophon/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="colophon">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="panel__title" data-scramble>このサイトについて</h1>
+
+      <div class="prose">
+        <h2>しくみ</h2>
+        <p>フレームワークもビルドも使わず、HTML・CSS・JavaScript をそのまま書いた静的サイトです。Cloudflare Pages で配信しています。</p>
+        <ul>
+          <li><strong>ページの切り替え</strong> — ブラウザ標準の View Transitions API。対応しているブラウザでは、走査線が新しいページを描き出します。</li>
+          <li><strong>先読み</strong> — Speculation Rules API。リンクにポインタを乗せた時点で、移動先を読み込み始めます。</li>
+          <li><strong>ヘッダーとフッター</strong> — カスタム要素（Web Components）。全ページで同じものを使い回しています。</li>
+          <li><strong>背景の雨</strong> — Canvas。ポインタの近くは速く降り、クリックした場所から降り直します。</li>
+          <li><strong>作品やプロフィールのデータ</strong> — HTML に書いた内容が原本です。ターミナルやコマンドパレットは、その HTML を読み取って動いています。</li>
+          <li><strong>GitHub の統計</strong> — GitHub の公開 API を、ブラウザから直接読んでいます。</li>
+          <li><strong>依頼フォーム</strong> — Google Apps Script が受け取り、Google スプレッドシートに追記します。</li>
+        </ul>
+
+        <h2>安全のためにしていること</h2>
+        <ul>
+          <li>Content-Security-Policy で、このサイト自身のスクリプトとスタイルだけを許可しています（HTML に直接書いたスクリプトはありません）。</li>
+          <li>外から来る文字列（フォームの入力、GitHub の説明文など）は、HTML としてではなく文字として表示しています。</li>
+          <li>依頼フォームは、ブラウザ側と送信先の両方で入力を検査しています。スプレッドシートで数式として実行されないようにする処理も入れています。</li>
+          <li>見つけた不具合や脆弱性の連絡先は <a href="/.well-known/security.txt">security.txt</a> にあります。</li>
+        </ul>
+
+        <h2>キーボードショートカット</h2>
+        <p>入力欄にカーソルがないときに使えます。<kbd>?</kbd> を押すと、どのページでもこの一覧を呼び出せます。
+          1 文字だけのキー（<kbd>t</kbd> や <kbd>g</kbd> など）は、その一覧の画面、またはコマンドパレットの「キーボードショートカットを見る」から無効にできます。</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">キー</th><th scope="col">動作</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>K</kbd> ／ <kbd>/</kbd></th><td>コマンドパレットを開く（Mac は <kbd>⌘</kbd> <kbd>K</kbd>）</td></tr>
+              <tr><th scope="row"><kbd>t</kbd> ／ <kbd>`</kbd></th><td>ターミナルを開く・閉じる</td></tr>
+              <tr><th scope="row"><kbd>g</kbd> <kbd>h</kbd></th><td>HOME へ移動</td></tr>
+              <tr><th scope="row"><kbd>g</kbd> <kbd>a</kbd> ／ <kbd>w</kbd> ／ <kbd>i</kbd> ／ <kbd>s</kbd></th><td>about ／ works ／ item ／ stats へ移動</td></tr>
+              <tr><th scope="row"><kbd>g</kbd> <kbd>l</kbd> ／ <kbd>f</kbd> ／ <kbd>c</kbd></th><td>lab ／ ctf ／ contact へ移動</td></tr>
+              <tr><th scope="row"><kbd>?</kbd></th><td>ショートカットの一覧を表示</td></tr>
+              <tr><th scope="row"><kbd>Esc</kbd></th><td>開いているものを閉じる</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>動きを減らしたいとき</h2>
+        <p>OS の「視差効果を減らす」（動きを減らす）設定を有効にしていると、起動時の演出・ページ切り替え・文字の演出・照準カーソルを止めます。
+          背景の雨だけを止めたいときは、画面下の <code>rain</code> か、コマンドパレットの「背景の雨を止める」を使ってください。効果音は最初からオフです。</p>
+
+        <h2>使わせてもらっているもの</h2>
+        <ul>
+          <li><a href="https://github.com/tandpfun/skill-icons" target="_blank" rel="noopener">Skill Icons</a>（MIT License）— 言語やツールのアイコン</li>
+          <li><a href="https://github.com/vn7n24fzkq/github-profile-summary-cards" target="_blank" rel="noopener">GitHub Profile Summary Cards</a> — 統計カードの画像</li>
+          <li><a href="https://github.com/Platane/snk" target="_blank" rel="noopener">snk</a> — コントリビューションをヘビが食べるアニメーション</li>
+        </ul>
+
+        <h2>更新履歴</h2>
+        <ol class="timeline">
+          <li>
+            <h3>v1</h3>
+            <p>2025年8月に公開。プロフィール・作品・GitHub の統計を 1 ページにまとめた構成。<a href="/v1/">保存版を見る</a></p>
+          </li>
+          <li>
+            <h3>v2</h3>
+            <p>見た目はそのままに、複数ページ構成へ。ターミナル、CTF、LAB、依頼フォームを追加。</p>
+          </li>
+        </ol>
+
+        <h2>ソースコード</h2>
+        <p>このサイトのソースコードは <a href="https://github.com/shoji1021/SHOJI" target="_blank" rel="noopener">GitHub のリポジトリ</a>で公開しています。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

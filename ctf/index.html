@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAPTURE THE FLAG | @SHØJI</title>
+  <meta name="description" content="このサイトに隠された 10 個のフラグを探すミニ CTF。見つけたフラグを提出すると、隠しテーマが解放されます。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/ctf/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CAPTURE THE FLAG | @SHØJI">
+  <meta property="og:description" content="このサイトに隠された 10 個のフラグを探すミニ CTF。">
+  <meta property="og:url" content="https://shoji.pages.dev/ctf/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="ctf">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="top" data-scramble>CAPTURE THE FLAG</h1>
+      <p class="panel__lead">このサイトのあちこちに <code>SHOJI{...}</code> の形をしたフラグを 10 個隠してあります。見つけたら、ここで提出してください。</p>
+      <noscript><p class="notice notice--warn">フラグの提出と記録には JavaScript が必要です。</p></noscript>
+
+      <div class="score">
+        <p class="score__count"><span id="ctf-count">0</span><span class="score__total"> / 10</span></p>
+        <div class="score__side">
+          <div class="meter" id="ctf-meter" role="progressbar" aria-label="獲得したフラグの割合" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <span class="meter__fill" id="ctf-fill"></span>
+          </div>
+          <p class="score__points" id="ctf-points">SCORE 0</p>
+        </div>
+      </div>
+
+      <form class="flag-form" id="flag-form" novalidate>
+        <label class="field__label" for="flag-input">見つけたフラグ</label>
+        <div class="lab-inline">
+          <input class="input input--mono" id="flag-input" type="text" placeholder="SHOJI{...}" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn btn--solid" type="submit">提出する</button>
+        </div>
+        <p class="flag-form__result" id="flag-result" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="flags-title">
+      <h2 class="section-title" id="flags-title">フラグ一覧</h2>
+      <p class="muted">星の数が難しさです。行き詰まったらヒントを開いてください。</p>
+      <ol class="flag-list" id="flag-list"></ol>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="cipher-title">
+      <h2 class="section-title" id="cipher-title">Cipher の暗号文</h2>
+      <p>次の文字列は、あるフラグを 2 回変換したものです。順番に戻せばフラグが現れます。</p>
+      <pre><code id="cipher-text">RlVCV1Z7eTRsM2VmXzBzXzNhcDBxMWF0fQ==</code></pre>
+      <p class="btn-row"><a class="btn btn--small" href="/lab/#codec">LAB の変換ツールを開く</a></p>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="themes-title">
+      <h2 class="section-title" id="themes-title">テーマ</h2>
+      <p class="muted">フラグを集めると、サイトの色を切り替えられるようになります。選んだ色はこのブラウザに保存されます。</p>
+      <div class="themes" id="theme-list"></div>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="achievements-title">
+      <h2 class="section-title" id="achievements-title">実績</h2>
+      <p class="muted">フラグとは別に、サイトを触っていると解除される実績があります。</p>
+      <ul class="achievements" id="achievement-list"></ul>
+    </section>
+
+    <section class="panel" id="certificate" data-reveal aria-labelledby="certificate-title" hidden>
+      <h2 class="section-title" id="certificate-title">全フラグ獲得の証明書</h2>
+      <p>10 個すべてのフラグを獲得しました。名前を入れて、証明書を画像として保存できます（画像はこのブラウザの中で作られ、どこにも送信されません）。</p>
+      <div class="lab-inline certificate__form">
+        <label class="visually-hidden" for="certificate-name">証明書に入れる名前</label>
+        <input class="input" id="certificate-name" type="text" maxlength="24" placeholder="証明書に入れる名前（ハンドルネーム可）" autocomplete="off">
+        <button class="btn btn--solid" type="button" id="certificate-save">画像を保存する</button>
+      </div>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="rules-title">
+      <h2 class="section-title" id="rules-title">ルール</h2>
+      <ul>
+        <li>フラグはすべて、このサイトを普通に見て回れる範囲（ページ、そのソース、通信の中身、ターミナル）にあります。</li>
+        <li>サーバーやほかのサービスへの攻撃・総当たり・大量アクセスは必要ありませんし、禁止です。</li>
+        <li>進み具合はこのブラウザにだけ保存されます。別の端末やブラウザには引き継がれません。</li>
+      </ul>
+      <p class="btn-row"><button class="btn btn--quiet btn--small" type="button" id="ctf-reset">進み具合をリセットする</button></p>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>
