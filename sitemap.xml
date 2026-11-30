@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ページを追加・削除したら、ここにも反映してください -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://shoji.pages.dev/</loc></url>
+  <url><loc>https://shoji.pages.dev/about/</loc></url>
+  <url><loc>https://shoji.pages.dev/works/</loc></url>
+  <url><loc>https://shoji.pages.dev/item/</loc></url>
+  <url><loc>https://shoji.pages.dev/stats/</loc></url>
+  <url><loc>https://shoji.pages.dev/lab/</loc></url>
+  <url><loc>https://shoji.pages.dev/ctf/</loc></url>
+  <url><loc>https://shoji.pages.dev/terminal/</loc></url>
+  <url><loc>https://shoji.pages.dev/contact/</loc></url>
+  <url><loc>https://shoji.pages.dev/privacy/</loc></url>
+  <url><loc>https://shoji.pages.dev/colophon/</loc></url>
+</urlset>

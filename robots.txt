@@ -1,0 +1,8 @@
+# shoji.pages.dev
+# クローラーのみなさんへ: 下の 1 か所だけは見ないでください。お願いします。
+
+User-agent: *
+Allow: /
+Disallow: /vault/
+
+Sitemap: https://shoji.pages.dev/sitemap.xml

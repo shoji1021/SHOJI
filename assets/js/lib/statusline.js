@@ -14,7 +14,7 @@ export function setRain(on) {
 export const isRainOn = () => !document.documentElement.classList.contains('rain-off');
 
 export function initStatusLine() {
-  const path = SHOJI.pageId === 'home' ? '~' : `~/${SHOJI.pageId}`;
+  const path = SHOJI.promptPath(SHOJI.pageId);
 
   const flags = el('b');
   const rain = el('b');

@@ -38,9 +38,11 @@ const LOGO = [
   String.raw`|____/ |_| |_| \___/  \___/ |___|`
 ];
 
-const MOTD = [
+const motd = (mode) => [
   'SHOJI-OS 2.0  —  このサイトをコマンドで歩けます。',
-  'help で一覧、Tab で補完、↑↓ で履歴。exit か Esc で閉じます。'
+  mode === 'overlay'
+    ? 'help で一覧、Tab で補完、↑↓ で履歴。exit か Esc で閉じます。'
+    : 'help で一覧、Tab で補完、↑↓ で履歴。exit でホームへ戻ります。'
 ].join('\n');
 
 const README = [
@@ -97,7 +99,7 @@ function buildFs({ works, facts }) {
       })
     }, { owner: 'root' }),
     etc: dir({
-      motd: file(MOTD),
+      motd: file(motd('overlay')),
       hostname: file(HOST),
       passwd: file('root:x:0:0:root:/root:/bin/sh\nshoji:x:1000:1000:SHOJI:/home/shoji:/bin/sh\nguest:x:1001:1001:guest:/home/guest:/bin/sh'),
       shadow: file('', { mode: '-r--------', owner: 'root', locked: true })
@@ -166,7 +168,7 @@ export class Terminal {
     });
 
     this.renderPrompt();
-    this.print(MOTD, 'dim');
+    this.print(motd(mode), 'dim');
     this.print('');
     this.ready = this.loadSiteData();
   }
@@ -231,7 +233,11 @@ export class Terminal {
     if (event.isComposing) return;
     const { key } = event;
 
-    if (key === 'Escape') { event.preventDefault(); this.onClose(); return; }
+    if (key === 'Escape') {
+      // 画面上から降りてくる版だけ Esc で閉じる（ページ版で閉じるとホームへ飛んでしまうため）
+      if (this.mode === 'overlay') { event.preventDefault(); this.onClose(); }
+      return;
+    }
     // 何も入力していない状態の ` は「閉じる」
     if (key === '`' && this.mode === 'overlay' && !this.input.value && !this.asking) {
       event.preventDefault(); this.onClose(); return;

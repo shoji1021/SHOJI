@@ -88,6 +88,7 @@
     var known = PAGES.some(function (p) { return p.id === id; });
     return known ? '~/' + id : '~/?';
   }
+  SHOJI.promptPath = promptPath;
 
   function isMac() {
     return /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY ITEM | @SHØJI</title>
+  <meta name="description" content="@SHØJI が使っている言語・フレームワーク・ツール・OS の一覧。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/item/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MY ITEM | @SHØJI">
+  <meta property="og:description" content="@SHØJI が使っている言語・フレームワーク・ツール・OS の一覧。">
+  <meta property="og:url" content="https://shoji.pages.dev/item/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="item">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="top" data-scramble>MY ITEM</h1>
+      <p class="panel__lead">使っている言語とツールの持ち物一覧です。選ぶと説明が出ます。矢印キーでも移動できます。</p>
+
+      <div class="inventory">
+        <div class="inventory__main">
+          <ul class="toggle-row" id="item-filters" aria-label="種類で絞り込む" hidden></ul>
+
+          <!--
+            持ち物を追加するには <li> を1つコピーして書き換えます。
+              data-cat     … lang（言語） / framework（フレームワーク・実行環境） / tool（ツール） / platform（OS・機材）
+              data-desc    … 選んだときに出る説明
+              data-github  … GitHub 上の言語名。書いておくと、その言語のリポジトリ数が自動で表示されます（任意）
+          -->
+          <ul class="slots" id="item-slots">
+            <li><button class="slot" type="button" data-cat="lang" data-github="Python" data-desc="読みやすさを重視した汎用言語。自動化やツール作りの定番。"><img src="/assets/img/icons/python.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Python</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="Java" data-desc="仮想マシンの上で動く、型のしっかりした言語。Android アプリにも使われる。"><img src="/assets/img/icons/java.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Java</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="Rust" data-desc="メモリ安全性と実行速度を両立させた言語。"><img src="/assets/img/icons/rust.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Rust</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="PHP" data-desc="Web サーバー側で動くスクリプト言語。"><img src="/assets/img/icons/php.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">PHP</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="TypeScript" data-desc="JavaScript に型を足した言語。"><img src="/assets/img/icons/typescript.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">TypeScript</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="JavaScript" data-desc="ブラウザで動く言語。このサイトの仕掛けもすべてこれで書かれている。"><img src="/assets/img/icons/js.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">JavaScript</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="HTML" data-desc="Web ページの骨組みを書くマークアップ言語。"><img src="/assets/img/icons/html.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">HTML</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="CSS" data-desc="Web ページの見た目を決めるスタイルシート言語。"><img src="/assets/img/icons/css.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">CSS</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="Dart" data-desc="Flutter でアプリを作るための言語。"><img src="/assets/img/icons/dart.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Dart</span></button></li>
+            <li><button class="slot" type="button" data-cat="lang" data-github="Kotlin" data-desc="Android アプリ開発で標準的に使われる言語。"><img src="/assets/img/icons/kotlin.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Kotlin</span></button></li>
+
+            <li><button class="slot" type="button" data-cat="framework" data-github="Vue" data-desc="画面を部品として組み立てる JavaScript フレームワーク。"><img src="/assets/img/icons/vue.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Vue</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="UI をコンポーネントで組み立てる JavaScript ライブラリ。"><img src="/assets/img/icons/react.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">React</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="React で Web アプリを作るためのフレームワーク。"><img src="/assets/img/icons/nextjs.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Next.js</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="起動の速いフロントエンド開発サーバー兼ビルドツール。"><img src="/assets/img/icons/vite.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Vite</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="ブラウザの外で JavaScript を動かす実行環境。"><img src="/assets/img/icons/nodejs.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Node.js</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="JavaScript のパッケージ管理ツール。"><img src="/assets/img/icons/npm.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">npm</span></button></li>
+            <li><button class="slot" type="button" data-cat="framework" data-desc="認証やデータベースをまとめて提供する、Google のアプリ基盤。"><img src="/assets/img/icons/firebase.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Firebase</span></button></li>
+
+            <li><button class="slot" type="button" data-cat="tool" data-desc="拡張機能が豊富なコードエディタ。"><img src="/assets/img/icons/vscode.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">VS Code</span></button></li>
+            <li><button class="slot" type="button" data-cat="tool" data-desc="Android アプリ開発用の統合開発環境。"><img src="/assets/img/icons/androidstudio.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Android Studio</span></button></li>
+            <li><button class="slot" type="button" data-cat="tool" data-desc="変更履歴を記録する分散バージョン管理システム。"><img src="/assets/img/icons/git.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Git</span></button></li>
+            <li><button class="slot" type="button" data-cat="tool" data-desc="Git リポジトリを置いて共有する場所。"><img src="/assets/img/icons/github.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">GitHub</span></button></li>
+
+            <li><button class="slot" type="button" data-cat="platform" data-desc="ペネトレーションテスト用のツールが最初から揃った Linux。好きな OS。"><img src="/assets/img/icons/kali.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Kali Linux</span></button></li>
+            <li><button class="slot" type="button" data-cat="platform" data-desc="Microsoft のデスクトップ OS。"><img src="/assets/img/icons/windows.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Windows</span></button></li>
+            <li><button class="slot" type="button" data-cat="platform" data-desc="手のひらサイズのシングルボードコンピュータ。"><img src="/assets/img/icons/raspberrypi.svg" alt="" width="48" height="48" loading="lazy"><span class="slot__name">Raspberry Pi</span></button></li>
+          </ul>
+        </div>
+
+        <aside class="inventory__detail" id="item-detail" aria-live="polite" aria-label="選んだ持ち物の説明">
+          <p class="muted">持ち物を選ぶと、ここに説明が表示されます。</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

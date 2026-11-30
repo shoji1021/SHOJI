@@ -111,10 +111,12 @@ export function initTilt() {
     const y = event.clientY - rect.top;
     const px = clamp(x / rect.width, 0, 1) - 0.5;
     const py = clamp(y / rect.height, 0, 1) - 0.5;
+    // data-tilt="12" のように書くと、その要素だけ傾きの最大角度を変えられる
+    const max = Number(card.dataset.tilt) || MAX_TILT;
     card.style.setProperty('--mx', `${x}px`);
     card.style.setProperty('--my', `${y}px`);
-    card.style.setProperty('--ry', `${(px * MAX_TILT * 2).toFixed(2)}deg`);
-    card.style.setProperty('--rx', `${(-py * MAX_TILT * 2).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${(px * max * 2).toFixed(2)}deg`);
+    card.style.setProperty('--rx', `${(-py * max * 2).toFixed(2)}deg`);
   }, { passive: true });
 
   document.addEventListener('pointerleave', () => {

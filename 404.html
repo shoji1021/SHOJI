@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 Not Found | @SHØJI</title>
+  <meta name="description" content="お探しのページは見つかりませんでした。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="404 Not Found | @SHØJI">
+  <meta property="og:description" content="お探しのページは見つかりませんでした。">
+  <meta property="og:url" content="https://shoji.pages.dev/404">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="notfound" data-no-boot>
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="panel" data-reveal>
+      <h1 class="notfound-code" data-scramble>404</h1>
+      <pre><code>guest@shoji:~$ cd <span id="nf-path">(このページ)</span>
+cd: そのようなファイルやディレクトリはありません</code></pre>
+      <p>お探しのページは見つかりませんでした。アドレスが変わったか、打ち間違いかもしれません。</p>
+      <p class="notfound-suggest" id="nf-suggest" hidden></p>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="nf-ls-title">
+      <h2 class="cmd-title" id="nf-ls-title">ls -l ~ <span class="visually-hidden">（行き先の一覧）</span></h2>
+      <ul class="ls">
+        <li><a href="/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">~</span><span class="ls__desc">ホーム</span></a></li>
+        <li><a href="/about/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">about/</span><span class="ls__desc">プロフィール・所属・IDカード</span></a></li>
+        <li><a href="/works/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">works/</span><span class="ls__desc">作ったもの</span></a></li>
+        <li><a href="/item/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">item/</span><span class="ls__desc">使っている言語とツール</span></a></li>
+        <li><a href="/stats/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">stats/</span><span class="ls__desc">GitHub のライブ統計</span></a></li>
+        <li><a href="/lab/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">lab/</span><span class="ls__desc">ブラウザの中だけで動く小道具</span></a></li>
+        <li><a href="/ctf/"><span class="ls__perm" aria-hidden="true">drwx--x--x</span><span class="ls__name">ctf/</span><span class="ls__desc">このサイトに隠したフラグを探す</span></a></li>
+        <li><a href="/terminal/"><span class="ls__perm" aria-hidden="true">-rwxr-xr-x</span><span class="ls__name">terminal</span><span class="ls__desc">このサイトをコマンドで操作する</span></a></li>
+        <li><a href="/contact/"><span class="ls__perm" aria-hidden="true">-rw-r--r--</span><span class="ls__name">contact</span><span class="ls__desc">お仕事のご依頼</span></a></li>
+      </ul>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="nf-lost-title">
+      <h2 class="cmd-title" id="nf-lost-title">xxd lost+found/unknown.bin <span class="visually-hidden">（落とし物）</span></h2>
+      <p class="muted">存在しないページには、ときどき落とし物が届きます。</p>
+      <pre><code>00000000: 5348 4f4a 497b 3430 345f 666c 3467 5f6e  SHOJI{404_fl4g_n
+00000010: 3074 5f6e 3074 5f66 3075 6e64 7d         0t_n0t_f0und}</code></pre>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

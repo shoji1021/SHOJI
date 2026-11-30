@@ -1,0 +1,31 @@
+# @SHØJI
+
+> IT科高校生 @SHØJI のプロフィールサイト。特技は Offensive Security・WEB開発・効率化ツール開発。作った作品の紹介と、お仕事の依頼フォームがあります。
+
+## プロフィール
+
+- 名前: @SHØJI
+- 職業: IT科高校生
+- 特技: Offensive Security・WEB開発・効率化ツール開発
+- 使用言語: Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など
+- 好きなOS: Kali Linux
+- 所属: 茨城県立IT未来高等学校（2期生）情報システム部（2代目部長） → S高等学校（6期生）
+- GitHub: https://github.com/shoji1021
+- X: https://x.com/i_amshoji_1021
+
+## ページ
+
+- [HOME](https://shoji.pages.dev/): プロフィールと今日の一言
+- [MY PROFILE](https://shoji.pages.dev/about/): プロフィール・特技・所属
+- [MY WORKS](https://shoji.pages.dev/works/): 作った Web アプリ・ツール・ゲームの一覧（最新の内容はこのページを参照）
+- [MY ITEM](https://shoji.pages.dev/item/): 使っている言語とツール
+- [MY STATS](https://shoji.pages.dev/stats/): GitHub の統計
+- [MY LAB](https://shoji.pages.dev/lab/): ブラウザの中だけで動く小道具（変換・ハッシュ・パスワード診断・JWT デコード）
+- [CONTACT](https://shoji.pages.dev/contact/): お仕事の依頼フォーム
+- [個人情報の取り扱い](https://shoji.pages.dev/privacy/)
+- [このサイトについて](https://shoji.pages.dev/colophon/)
+
+## お仕事の依頼
+
+依頼は https://shoji.pages.dev/contact/ のフォームから受け付けています。本名とメールアドレスの記入が必要です。
+受け付けている種類: Web制作・Web開発、ツール開発・効率化、その他の相談。
