@@ -2,529 +2,148 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-<meta property="og:site_name" content="SHØJI">
-  <meta name="SHØJIのプロフィールサイト" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="image/download.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PROFILE 【@SHØJI】</title>
-  <style>
-    body {
-      background-color: #101010;
-      color: #ccffcc;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      padding: 20px;
-      margin: 0; /* 追加: 余白リセット */
-      position: relative; /* 追加: 背景キャンバスとの配置用 */
-    }
-
-    /* --- 追加: マトリックス背景用 --- */
-    #matrix {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      opacity: 0.15; /* 濃すぎないように調整 */
-    }
-
-    /* --- 追加: スクロールアニメーション用 --- */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-    .fade-in.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 既存のスタイル */
-    a {
-      color: #ccffcc;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    a:hover {
-      color: #39ff14;
-    }
-
-    .overprofile {
-      background-color: rgba(26, 26, 26, 0.01); /* 0.8から0.4へ変更（数値を小さくするほど透明になります） */
-      border: 2px solid #39ff14;
-      border-radius: 12px;
-      padding-bottom: 20px;
-      backdrop-filter: blur(2px); /* 5pxから2pxへ変更（ぼかしを弱くする） */
-    }
-
-    /* プロフィールと成果物共通のスタイル */
-    .profile, .works {
-      background-color: rgba(26, 26, 26, 0.01); /* ここも0.4に変更 */
-      border: 2px solid #39ff14;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(2px); /* ここも2pxに変更 */
-    }
-
-    /* --- PROFILE STYLES --- */
-    .profile {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .profile-info {
-      flex: 1;
-      min-width: 250px;
-    }
-
-    .profile-icon {
-      flex-shrink: 0;
-      max-width: 200px;
-      width: 100%;
-    }
-
-    .profile-icon img {
-      width: 100%;
-      height: auto;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #39ff14;
-    }
-
-    .profile h1 {
-      margin-top: 0;
-      color: #39ff14;
-    }
-
-    .profile p {
-      margin: 5px 0;
-    }
-
-    /* --- 今日のひとこと --- */
-    .todays-word-box {
-      margin-top: 15px;
-      padding: 10px;
-      border: 1px dashed #39ff14;
-      background-color: rgba(0, 0, 0, 0.7);
-      color: #39ff14;
-      font-family: 'Courier New', Courier, monospace;
-      position: relative;
-      /* 追加: 常に光るパルスアニメーション */
-      box-shadow: 0 0 5px rgba(57, 255, 20, 0.2);
-      animation: pulse 2s infinite alternate;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 5px rgba(57, 255, 20, 0.2); }
-      100% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.6); }
-    }
-    
-    .todays-word-label {
-      font-size: 0.8em;
-      background-color: #39ff14;
-      color: #000;
-      padding: 2px 5px;
-      display: inline-block;
-      margin-bottom: 5px;
-      font-weight: bold;
-    }
-
-    #todays-word-text {
-      font-size: 1.1em;
-      display: block;
-      min-height: 1.5em;
-    }
-
-    /* --- WORKS --- */
-    .works h1 {
-      color: #39ff14;
-      margin-top: 0;
-      margin-bottom: 20px;
-      text-align: center;
-      font-size: 50px;
-    }
-
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .work-card {
-      background-color: rgba(16, 16, 16, 0.8);
-      border: 1px solid #39ff14;
-      border-radius: 8px;
-      padding: 15px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .work-card:hover {
-      transform: translateY(-5px) scale(1.02); /* 変更: ホバー時に少し大きく */
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
-    }
-
-    .work-card h3 {
-      color: #39ff14;
-      margin-top: 0;
-      border-bottom: 1px dashed #39ff14;
-      padding-bottom: 10px;
-      font-size: 1.2rem;
-    }
-
-    .work-card p {
-      font-size: 0.9rem;
-      color: #ddd;
-      flex-grow: 1;
-    }
-
-    .work-tags {
-      margin-bottom: 15px;
-    }
-
-    .work-lang-tag {
-      display: inline-block;
-      background-color: #39ff14;
-      color: #101010;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75em;
-      font-weight: bold;
-      margin-right: 5px;
-      margin-bottom: 5px;
-    }
-
-    .work-link {
-      display: inline-block;
-      text-align: center;
-      color: #39ff14;
-      border: 1px solid #39ff14;
-      padding: 8px 15px;
-      border-radius: 4px;
-      font-weight: bold;
-      transition: all 0.3s ease;
-    }
-    
-    .work-link:hover {
-      background-color: #39ff14;
-      color: #101010;
-      text-decoration: none;
-      box-shadow: 0 0 10px #39ff14; /* 追加: ボタン発光 */
-    }
-
-    /* --- COMMON STYLES --- */
-    .top {
-      text-align: center;
-      color: #39ff14;
-      font-size: 50px;
-      margin-top: 20px;
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .center img {
-      display: inline-block;
-      width: 60%;
-      height: auto;
-      margin-bottom: 10px;
-      transition: transform 0.3s;
-    }
-    
-    .center img:hover {
-      transform: scale(1.05); /* 追加: 画像ホバー時の動き */
-    }
-
-    .account-section {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      justify-content: space-between;
-      margin-top: 30px;
-      padding: 0 20px;
-    }
-
-    .school-account,
-    .private-account {
-      flex: 1;
-      min-width: 300px;
-    }
-
-    .account-section h1 {
-      text-align: left;
-      padding-left: 30px;
-      color: #39ff14;
-    }
-
-    /* --- RESPONSIVE --- */
-    @media (max-width: 768px) {
-      .account-section {
-        flex-direction: column;
-        align-items: center;
-      }
-      .account-section h1 {
-        text-align: center;
-        padding-left: 0;
-      }
-      .profile {
-        flex-direction: column;
-        align-items: center;
-      }
-      .profile-icon {
-        max-width: 150px;
-        margin-top: 10px;
-      }
-      .center img {
-        width: 90%;
-      }
-    }
-  </style>
+  <meta name="description" content="IT科高校生 @SHØJI のプロフィールサイト。Offensive Security・WEB開発・効率化ツール開発。作品の紹介と、お仕事のご依頼はこちらから。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="PROFILE 【@SHØJI】">
+  <meta property="og:description" content="IT科高校生 @SHØJI のプロフィールサイト。Offensive Security・WEB開発・効率化ツール開発。">
+  <meta property="og:url" content="https://shoji.pages.dev/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/image/download.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
 </head>
-<body>
-  <canvas id="matrix"></canvas>
+<body data-page="home">
+  <!--
+    ソースを読みに来た人へ。ようこそ。
+    このサイトには 10 個のフラグが隠してあります。これが 1 つ目です。
 
-  <div class="profile fade-in">
-    <div class="profile-info">
-      <h1>Name: @SHØJI</h1>
-      
-      <div class="todays-word-box">
-        <span class="todays-word-label">今日の一言</span>
-        <span id="todays-word-text">読み込み中...</span>
-      </div>
-      <br>
-      <p><strong>Github:</strong><a href="https://github.com/shoji1021"> <u>https://github.com/shoji1021</u></a></p>
-      <p><strong>Follow Page:</strong><a href="https://profile-d09e3.web.app"> <u>https://profile-d09e3.web.app</u></a></p>
-      <p><strong>X:</strong><a href="https://x.com/i_amshoji_1021"> <u>https://x.com/i_amshoji_1021</u></a></p>
-      <p><strong>Instagram:</strong><a href="https://www.instagram.com/it_gakusei"> <u>https://www.instagram.com/it_gakusei</u></a></p>
-      <p><strong>職業:</strong> IT科高校生 </p>
-      <p><strong>特技:</strong> Offensive Security・WEB開発・効率化ツール開発</p>
-      <p><strong>好物:</strong> Coffee・ラーメン</p>
-      <p><strong>使用言語:</strong> Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など</p>
-      <p><strong>好きなOS:</strong> Kali Linux </p>
-      <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）情報システム部（2代目部長）<br> 　　→ S高等学校（6期生）</p>
-    </div>
-    <div class="profile-icon">
-      <img src="image/download.png" alt="Profile Icon">
-    </div>
-  </div>
+      SHOJI{v13w_s0urc3_f1rst}
 
-  <div class="works fade-in">
-    <h1 class="tops">MY WORKS</h1>
-    <div class="works-grid">
-      
-      <div class="work-card fade-in">
-        <h3>RubyTech</h3>
-        <p>Rubyをブロックで学ぶための学習コンテンツ。</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Web</span>
-          <span class="work-lang-tag">App</span>
+    提出は /ctf/ で。残りは、もう少しだけ手間がかかります。
+  -->
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <!-- ===== プロフィール（「見出し: 値」の行を足したり消したりすれば、ターミナルの about にも反映されます） ===== -->
+    <section class="profile panel" data-reveal>
+      <div class="profile-info facts">
+        <h1 data-scramble>Name: @SHØJI</h1>
+        <p class="profile-role">IT科高校生 / Programmer / Penetration Tester</p>
+
+        <div class="todays-word-box">
+          <span class="todays-word-label">今日の一言</span>
+          <span id="todays-word-text">読み込み中...</span>
         </div>
-        <a href="https://rubycon.pages.dev/" target="_blank" class="work-link">View Site</a>
+
+        <p><strong>Github:</strong> <a href="https://github.com/shoji1021" rel="me noopener">https://github.com/shoji1021</a></p>
+        <p><strong>Follow Page:</strong> <a href="https://profile-d09e3.web.app" rel="noopener">https://profile-d09e3.web.app</a></p>
+        <p><strong>X:</strong> <a href="https://x.com/i_amshoji_1021" rel="me noopener">https://x.com/i_amshoji_1021</a></p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/it_gakusei" rel="me noopener">https://www.instagram.com/it_gakusei</a></p>
+        <p><strong>職業:</strong> IT科高校生</p>
+        <p><strong>特技:</strong> Offensive Security・WEB開発・効率化ツール開発</p>
+        <p><strong>好物:</strong> Coffee・ラーメン</p>
+        <p><strong>使用言語:</strong> Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など</p>
+        <p><strong>好きなOS:</strong> Kali Linux</p>
+        <p><strong>所属:</strong> 茨城県立IT未来高等学校（2期生）情報システム部（2代目部長） → S高等学校（6期生）</p>
       </div>
-
-      <div class="work-card fade-in">
-        <h3>SENDMAIL Tool</h3>
-        <p>動作検知メール送信ツール。<br>Ver0.1 (exe形式)</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Tool</span>
-          <span class="work-lang-tag">EXE</span>
-        </div>
-        <a href="https://github.com/shoji1021/SENDMAIL/releases/download/Ver0.1/sendmail.exe" class="work-link">Download</a>
+      <div class="profile-icon">
+        <img src="/image/download.png" alt="Profile Icon" width="500" height="500">
       </div>
+    </section>
 
-      <div class="work-card fade-in">
-        <h3>SENDMAIL-WEB</h3>
-        <p>動作検知メール送信Webアプリ。</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Web</span>
-          <span class="work-lang-tag">App</span>
-        </div>
-        <a href="https://contest-winter25-2-5.lifeistech-lesson.jp/" class="work-link">View Site</a>
+    <!-- ===== 作品（/works/ で data-featured を付けたものがここに並びます） ===== -->
+    <section class="works panel" data-reveal aria-labelledby="home-works-title">
+      <h2 class="tops" id="home-works-title">MY WORKS</h2>
+      <div class="works-grid" id="home-works"></div>
+      <p class="center btn-row btn-row--center">
+        <a class="btn" href="/works/">すべての作品を見る</a>
+      </p>
+    </section>
+
+    <!-- ===== 最近の活動（GitHub の公開アクティビティから自動で更新） ===== -->
+    <section class="panel" data-reveal aria-labelledby="now-title">
+      <h2 class="section-title" id="now-title">NOW</h2>
+      <img class="snake" alt="GitHub のコントリビューション（草）をヘビが食べていくアニメーション" width="880" height="192" loading="lazy"
+           src="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake-dark.svg">
+      <p class="muted">GitHub の公開アクティビティから自動で更新されます。</p>
+      <ul class="log" id="now-log">
+        <li class="log__empty">読み込み中...</li>
+      </ul>
+      <p class="btn-row"><a class="btn btn--small" href="/stats/">MY STATS を見る</a></p>
+    </section>
+
+    <!-- ===== 使っている言語とツール ===== -->
+    <section class="panel" data-reveal aria-labelledby="home-item-title">
+      <h2 class="top" id="home-item-title">MY ITEM</h2>
+      <ul class="item-strip">
+        <li><img src="/assets/img/icons/kali.svg" alt="Kali Linux" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/php.svg" alt="PHP" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/python.svg" alt="Python" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/java.svg" alt="Java" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/rust.svg" alt="Rust" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/typescript.svg" alt="TypeScript" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/js.svg" alt="JavaScript" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/html.svg" alt="HTML" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/css.svg" alt="CSS" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/dart.svg" alt="Dart" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/kotlin.svg" alt="Kotlin" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/firebase.svg" alt="Firebase" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/windows.svg" alt="Windows" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/vscode.svg" alt="VS Code" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/androidstudio.svg" alt="Android Studio" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/vue.svg" alt="Vue" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/react.svg" alt="React" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/vite.svg" alt="Vite" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/npm.svg" alt="npm" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/git.svg" alt="Git" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/github.svg" alt="GitHub" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/nodejs.svg" alt="Node.js" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/nextjs.svg" alt="Next.js" width="48" height="48" loading="lazy"></li>
+        <li><img src="/assets/img/icons/raspberrypi.svg" alt="Raspberry Pi" width="48" height="48" loading="lazy"></li>
+      </ul>
+      <p class="center btn-row btn-row--center">
+        <a class="btn" href="/item/">持ち物を詳しく見る</a>
+      </p>
+    </section>
+
+    <!-- ===== ページ一覧（ls -l の出力の形） ===== -->
+    <section class="panel" data-reveal aria-labelledby="ls-title">
+      <h2 class="cmd-title" id="ls-title">ls -l ~ <span class="visually-hidden">（このサイトのページ一覧）</span></h2>
+      <ul class="ls">
+        <li><a href="/about/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">about/</span><span class="ls__desc">プロフィール・所属・IDカード</span></a></li>
+        <li><a href="/works/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">works/</span><span class="ls__desc">作ったもの。絞り込みと GitHub リポジトリ一覧</span></a></li>
+        <li><a href="/item/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">item/</span><span class="ls__desc">使っている言語とツール</span></a></li>
+        <li><a href="/stats/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">stats/</span><span class="ls__desc">GitHub のライブ統計</span></a></li>
+        <li><a href="/lab/"><span class="ls__perm" aria-hidden="true">drwxr-xr-x</span><span class="ls__name">lab/</span><span class="ls__desc">ブラウザの中だけで動く小道具</span></a></li>
+        <li><a href="/ctf/"><span class="ls__perm" aria-hidden="true">drwx--x--x</span><span class="ls__name">ctf/</span><span class="ls__desc">このサイトに隠したフラグを探す</span></a></li>
+        <li><a href="/terminal/"><span class="ls__perm" aria-hidden="true">-rwxr-xr-x</span><span class="ls__name">terminal</span><span class="ls__desc">このサイトをコマンドで操作する</span></a></li>
+        <li><a href="/contact/"><span class="ls__perm" aria-hidden="true">-rw-r--r--</span><span class="ls__name">contact</span><span class="ls__desc">お仕事のご依頼</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ===== お仕事のご依頼 ===== -->
+    <section class="panel cta" data-reveal aria-labelledby="cta-title">
+      <div>
+        <h2 id="cta-title">お仕事のご依頼</h2>
+        <p>Web制作・Web開発、ツール開発・効率化のご相談を受け付けています。「こういうことは頼める？」という段階でも構いません。</p>
       </div>
+      <a class="btn btn--solid" href="/contact/">依頼フォームを開く</a>
+    </section>
 
-      <div class="work-card fade-in">
-        <h3>Secure Chat</h3>
-        <p>安全なチャットアプリ。<br>チャット内容の暗号化</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Tool</span>
-          <span class="work-lang-tag">EXE</span>
-          <span class="work-lang-tag">APK</span>
-        </div>
-        <a href="https://github.com/shoji1021/Release/releases/download/Ver.6/SecureChat.exe" class="work-link">Download(EXE)</a>
-        <a href="https://github.com/shoji1021/Release/releases/download/Ver.5/SecureChat.apk" class="work-link">Download(APK)</a>
-      </div>
+  </main>
 
-      <div class="work-card fade-in">
-        <h3>GPS ToDo</h3>
-        <p>位置連動忘れ物チェック。</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Web</span>
-          <span class="work-lang-tag">GPS</span>
-        </div>
-        <a href="https://gps-1hf.pages.dev/" target="_blank" class="work-link">View Site</a>
-      </div>
-
-      <div class="work-card fade-in">
-        <h3>Snake Game</h3>
-        <p>GitHub Pagesで公開中のクラシックなスネークゲーム。</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Web</span>
-          <span class="work-lang-tag">JavaScript</span>
-          <span class="work-lang-tag">Game</span>
-        </div>
-        <a href="https://shoji1021.github.io/Snake-Game/" target="_blank" class="work-link">Play Game</a>
-      </div>
-
-      <div class="work-card fade-in">
-        <h3>Digital Clock</h3>
-        <p>時間によって背景色が変わるデジタル時計。</p>
-        <div class="work-tags">
-          <span class="work-lang-tag">Web</span>
-          <span class="work-lang-tag">Utility</span>
-        </div>
-        <a href="https://clock-c5l.pages.dev/" target="_blank" class="work-link">View Site</a>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="overprofile fade-in">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
-      <img style="width: 100%;" alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/shoji1021/shoji1021/output/github-contribution-grid-snake.svg">
-    </picture>
-
-    <h1 class="top">MY ITEM</h1>
-
-    <div class="center">
-      <img src="https://skillicons.dev/icons?i=kali,php,python,java,rust,typescript,js,html,css,dart,kotlin,firebase" alt="Skill Icons" class="fade-in"><br>
-      <img src="https://skillicons.dev/icons?i=windows,vscode,androidstudio,vue,react,vite,npm,git,github,nodejs,nextjs,raspberrypi" alt="Dev Tools" class="fade-in">
-    </div>
-
-    <div class="account-section">
-
-
-      
-      <div class="school-account fade-in">
-        <h1>MY STATS</h1>
-        <div class="center">
-          
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=shoji1021&theme=chartreuse_dark" alt="Profile Details"><br>
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=shoji1021&theme=chartreuse_dark" alt="Repos Per Language"><br>
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=shoji1021&theme=chartreuse_dark" alt="Most Commit Language"><br>
-         </div>
-      </div>
-
-      <div class="school-account fade-in">
-        
-        <div class="center">
-          <h1>　</h1>
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=shoji1021&theme=chartreuse_dark" alt="Most Commit Language"><br>
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/stats?username=shoji1021&theme=chartreuse_dark" alt="Stats"><br>
-          <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=shoji1021&theme=chartreuse_dark&utcOffset=8" alt="Productive Time"><br>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <script>
-    // --- 既存のGAS API連携 ---
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwLgkz0OQvW5yMJ2loqVfHsxwBLAAD6_pH_HGROmXOLY_WcCo2Tt7rCmDu-0tNj7P0YOA/exec";
-
-    async function fetchTodaysWord() {
-      const displayElement = document.getElementById('todays-word-text');
-      try {
-        const response = await fetch(GAS_API_URL);
-        const data = await response.json();
-        if (data.text) {
-          displayElement.textContent = data.text;
-        } else {
-          displayElement.textContent = "No Message";
-        }
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        displayElement.textContent = "Data Error";
-      }
-    }
-
-    // --- 追加: マトリックス背景アニメーション ---
-    function initMatrix() {
-      const canvas = document.getElementById('matrix');
-      const ctx = canvas.getContext('2d');
-
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      // 降らせる文字（01のバイナリやカタカナなどを混ぜるとよりそれっぽくなります）
-      const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      const fontSize = 16;
-      const columns = canvas.width / fontSize;
-      const drops = [];
-
-      for (let x = 0; x < columns; x++) {
-        drops[x] = 1;
-      }
-
-      function draw() {
-        // 少しずつ暗く塗りつぶすことで軌跡を残す
-        ctx.fillStyle = 'rgba(16, 16, 16, 0.05)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#39ff14'; // ネオングリーン
-        ctx.font = fontSize + 'px monospace';
-
-        for (let i = 0; i < drops.length; i++) {
-          const text = letters.charAt(Math.floor(Math.random() * letters.length));
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
-          drops[i]++;
-        }
-      }
-      setInterval(draw, 33);
-
-      // ウィンドウサイズ変更時にキャンバスサイズを再設定
-      window.addEventListener('resize', () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      });
-    }
-
-    // --- 追加: スクロールフェードイン (Intersection Observer) ---
-    function initScrollAnimation() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            // 一度表示されたら監視を解除したい場合は以下のコメントアウトを外す
-            // observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.1 // 要素が10%見えたら発火
-      });
-
-      document.querySelectorAll('.fade-in').forEach(el => {
-        observer.observe(el);
-      });
-    }
-
-    // ページ読み込み時に全て実行
-    window.addEventListener('DOMContentLoaded', () => {
-      fetchTodaysWord();
-      initMatrix();
-      initScrollAnimation();
-    });
-  </script>
+  <site-footer></site-footer>
 </body>
 </html>

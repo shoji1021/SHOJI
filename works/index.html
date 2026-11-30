@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY WORKS | @SHØJI</title>
+  <meta name="description" content="@SHØJI が作った Web アプリ・ツール・ゲームの一覧と、GitHub の公開リポジトリ。">
+  <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://shoji.pages.dev/works/">
+  <meta property="og:site_name" content="SHØJI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MY WORKS | @SHØJI">
+  <meta property="og:description" content="@SHØJI が作った Web アプリ・ツール・ゲームの一覧。">
+  <meta property="og:url" content="https://shoji.pages.dev/works/">
+  <meta property="og:image" content="https://shoji.pages.dev/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/image/download.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/matrix.js"></script>
+  <script src="/assets/js/chrome.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body data-page="works">
+  <site-header><noscript><a href="/">@SHØJI ホームへ</a></noscript></site-header>
+
+  <main id="main" class="page">
+
+    <section class="works panel" data-reveal>
+      <h1 class="tops" data-scramble>MY WORKS</h1>
+
+      <div class="works-toolbar" id="works-toolbar" hidden>
+        <label class="visually-hidden" for="works-search">作品を検索</label>
+        <input class="input input--mono" id="works-search" type="search" placeholder="検索（例: web -game）" autocomplete="off" spellcheck="false">
+        <ul class="toggle-row" id="works-filters" aria-label="タグで絞り込む"></ul>
+      </div>
+      <p class="works-count" id="works-count" role="status" hidden></p>
+
+      <!--
+        作品を追加するには、下の <article class="work-card"> を1つコピーして書き換えます。
+          id と data-work   … 英数字とハイフンの短い名前（重複しないように）
+          data-featured     … 付けるとトップページの MY WORKS にも表示されます
+          work-thumb        … 画面写真（960×600）。なければ work-thumb--file の形でファイル名を表示
+          work-lang-tag     … ここに書いたタグが、そのまま絞り込みボタンになります
+      -->
+      <div class="works-grid" id="works-grid">
+
+        <article class="work-card" id="rubytech" data-work="rubytech" data-featured>
+          <figure class="work-thumb">
+            <img src="/assets/img/works/rubytech.jpg" alt="RubyTech の画面" width="960" height="600" loading="lazy" decoding="async">
+          </figure>
+          <h3>RubyTech</h3>
+          <p class="work-desc">Rubyをブロックで学ぶための学習コンテンツ。</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Web</span>
+            <span class="work-lang-tag">App</span>
+          </div>
+          <a href="https://rubycon.pages.dev/" target="_blank" rel="noopener" class="work-link">View Site</a>
+        </article>
+
+        <article class="work-card" id="sendmail-tool" data-work="sendmail-tool">
+          <figure class="work-thumb work-thumb--file" aria-hidden="true">
+            <span class="work-thumb__file">sendmail.exe<span class="work-thumb__meta">Windows / Ver0.1</span></span>
+          </figure>
+          <h3>SENDMAIL Tool</h3>
+          <p class="work-desc">動作検知メール送信ツール。<br>Ver0.1 (exe形式)</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Tool</span>
+            <span class="work-lang-tag">EXE</span>
+          </div>
+          <a href="https://github.com/shoji1021/SENDMAIL/releases/download/Ver0.1/sendmail.exe" class="work-link">Download</a>
+        </article>
+
+        <article class="work-card" id="sendmail-web" data-work="sendmail-web" data-featured>
+          <figure class="work-thumb">
+            <img src="/assets/img/works/sendmail-web.jpg" alt="SENDMAIL-WEB（動作検知システム）の画面" width="960" height="600" loading="lazy" decoding="async">
+          </figure>
+          <h3>SENDMAIL-WEB</h3>
+          <p class="work-desc">動作検知メール送信Webアプリ。</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Web</span>
+            <span class="work-lang-tag">App</span>
+          </div>
+          <a href="https://contest-winter25-2-5.lifeistech-lesson.jp/" target="_blank" rel="noopener" class="work-link">View Site</a>
+        </article>
+
+        <article class="work-card" id="secure-chat" data-work="secure-chat" data-featured>
+          <figure class="work-thumb work-thumb--file" aria-hidden="true">
+            <span class="work-thumb__file">SecureChat.exe / .apk<span class="work-thumb__meta">Windows / Android</span></span>
+          </figure>
+          <h3>Secure Chat</h3>
+          <p class="work-desc">安全なチャットアプリ。<br>チャット内容の暗号化</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Tool</span>
+            <span class="work-lang-tag">EXE</span>
+            <span class="work-lang-tag">APK</span>
+          </div>
+          <a href="https://github.com/shoji1021/Release/releases/download/Ver.6/SecureChat.exe" class="work-link">Download(EXE)</a>
+          <a href="https://github.com/shoji1021/Release/releases/download/Ver.5/SecureChat.apk" class="work-link">Download(APK)</a>
+        </article>
+
+        <article class="work-card" id="gps-todo" data-work="gps-todo" data-featured>
+          <figure class="work-thumb">
+            <img src="/assets/img/works/gps-todo.jpg" alt="GPS ToDo の画面" width="960" height="600" loading="lazy" decoding="async">
+          </figure>
+          <h3>GPS ToDo</h3>
+          <p class="work-desc">位置連動忘れ物チェック。</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Web</span>
+            <span class="work-lang-tag">GPS</span>
+          </div>
+          <a href="https://gps-1hf.pages.dev/" target="_blank" rel="noopener" class="work-link">View Site</a>
+        </article>
+
+        <article class="work-card" id="snake-game" data-work="snake-game">
+          <figure class="work-thumb">
+            <img src="/assets/img/works/snake-game.jpg" alt="Snake Game の画面" width="960" height="600" loading="lazy" decoding="async">
+          </figure>
+          <h3>Snake Game</h3>
+          <p class="work-desc">GitHub Pagesで公開中のクラシックなスネークゲーム。</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Web</span>
+            <span class="work-lang-tag">JavaScript</span>
+            <span class="work-lang-tag">Game</span>
+          </div>
+          <a href="https://shoji1021.github.io/Snake-Game/" target="_blank" rel="noopener" class="work-link">Play Game</a>
+        </article>
+
+        <article class="work-card" id="digital-clock" data-work="digital-clock">
+          <figure class="work-thumb">
+            <img src="/assets/img/works/digital-clock.jpg" alt="Digital Clock の画面" width="960" height="600" loading="lazy" decoding="async">
+          </figure>
+          <h3>Digital Clock</h3>
+          <p class="work-desc">時間によって背景色が変わるデジタル時計。</p>
+          <div class="work-tags">
+            <span class="work-lang-tag">Web</span>
+            <span class="work-lang-tag">Utility</span>
+          </div>
+          <a href="https://clock-c5l.pages.dev/" target="_blank" rel="noopener" class="work-link">View Site</a>
+        </article>
+
+      </div>
+      <p class="works-empty" id="works-empty" hidden>条件に合う作品はありません。検索語かタグを変えてみてください。</p>
+    </section>
+
+    <section class="panel" data-reveal aria-labelledby="repos-title">
+      <h2 class="section-title" id="repos-title">GitHub リポジトリ</h2>
+      <p class="muted">GitHub の公開リポジトリを自動で一覧にしています。見出しを押すと並べ替えできます。</p>
+      <div class="table-wrap">
+        <table class="table" id="repo-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="sort-btn" type="button" data-sort="name">リポジトリ</button></th>
+              <th scope="col"><button class="sort-btn" type="button" data-sort="lang">言語</button></th>
+              <th scope="col" class="num"><button class="sort-btn" type="button" data-sort="stars">Star</button></th>
+              <th scope="col" class="num"><button class="sort-btn" type="button" data-sort="createdAt">作成</button></th>
+              <th scope="col" class="num"><button class="sort-btn" type="button" data-sort="pushedAt">最終更新</button></th>
+            </tr>
+          </thead>
+          <tbody id="repo-rows">
+            <tr><td colspan="5" class="muted">読み込み中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" id="repo-note"></p>
+      <p class="btn-row"><a class="btn btn--small" href="https://github.com/shoji1021?tab=repositories" target="_blank" rel="noopener">GitHub で見る</a></p>
+    </section>
+
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>
