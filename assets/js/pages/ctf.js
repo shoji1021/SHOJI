@@ -45,10 +45,8 @@ function renderThemes() {
     return el('button', {
       class: 'theme-swatch', type: 'button', dataset: { swatch: theme.id },
       'aria-pressed': String(theme.id === current), disabled: !open,
-      onclick: (event) => {
-        game.applyTheme(theme.id, { x: event.clientX, y: event.clientY });
-        renderThemes();
-      }
+      // 選択中の表示は、切り替えが反映されたあとの通知 (shoji:game) で描き直される
+      onclick: (event) => game.applyTheme(theme.id, { x: event.clientX, y: event.clientY })
     },
     el('span', { class: 'theme-swatch__chip', 'aria-hidden': 'true' }),
     el('span', { class: 'theme-swatch__name', text: theme.name }),

@@ -196,15 +196,23 @@ export function applyTheme(id, origin) {
     store.set('theme', id);
     if (window.SHOJI_RAIN) window.SHOJI_RAIN.refreshColors();
   };
+  // 切り替えが実際に反映されたあとに呼ぶ（画面の描き直しが古いテーマを見ないように）
+  const applied = () => {
+    if (id === previous) return;
+    if (id !== 'neon') unlock('chameleon');
+    announce('theme', { id });
+  };
 
   if (!document.startViewTransition || reducedMotion()) {
     apply();
+    applied();
   } else {
     const x = origin ? origin.x : window.innerWidth / 2;
     const y = origin ? origin.y : window.innerHeight / 2;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
     root.dataset.vt = 'theme';
     const transition = document.startViewTransition(apply);
+    transition.updateCallbackDone.then(applied).catch(() => {});
     transition.ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
@@ -212,11 +220,6 @@ export function applyTheme(id, origin) {
       );
     }).catch(() => {});
     transition.finished.finally(() => { delete root.dataset.vt; });
-  }
-
-  if (id !== previous) {
-    if (id !== 'neon') unlock('chameleon');
-    announce('theme', { id });
   }
   return true;
 }

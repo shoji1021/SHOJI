@@ -65,8 +65,11 @@ export function initScreensaver({ auto }) {
 
   const onActivity = (event) => {
     if (active) {
+      const elapsed = performance.now() - startedAt;
+      // このモードを始めたキー入力やクリック自身が、ここへ届いて即解除になるのを防ぐ
+      if (elapsed < 400) return;
       // 開始直後のわずかなマウスの揺れでは解除しない
-      if (event.type === 'pointermove' && performance.now() - startedAt < 1200) return;
+      if (event.type === 'pointermove' && elapsed < 1200) return;
       stopScreensaver();
     }
     arm();
