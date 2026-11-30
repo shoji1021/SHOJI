@@ -214,6 +214,12 @@ describe('そのほかの設定ファイル', () => {
       'security.txt の Expires が過去の日付です。1 年以内の未来の日付に書き換えてください');
   });
 
+  test('Apps Script は、貼り付け先のスプレッドシートだけを扱う指定になっている', () => {
+    // この指定がないと、誰でも呼び出せる受け口が「すべてのスプレッドシート」を読み書きできる権限を持ってしまう
+    assert.match(read('gas/Code.gs'), /^\/\*\* @OnlyCurrentDoc \*\/$/m, 'gas/Code.gs の先頭に /** @OnlyCurrentDoc */ が必要です');
+    assert.equal(/openById|openByUrl|DriveApp|UrlFetchApp/.test(read('gas/Code.gs')), false, 'ほかのファイルや外部へアクセスする機能は使わない');
+  });
+
   test('旧バージョン (v1) は検索結果に出さない', () => {
     assert.match(read('v1/index.html'), /<meta name="robots" content="noindex">/);
   });
