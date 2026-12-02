@@ -8,6 +8,7 @@ import { convert, CODECS, CodecError } from '../assets/js/lib/codec.js';
 import { analyzePassword, formatDuration, LEVELS } from '../assets/js/lib/password.js';
 import { decodeJwt, JwtError } from '../assets/js/lib/jwt.js';
 import { fuzzyScore, parseQuery, matchesQuery, editDistance } from '../assets/js/lib/fuzzy.js';
+import { isSavedWord, isFreshWord, WORD_TTL_MS } from '../assets/js/lib/word.js';
 
 describe('変換 (codec)', () => {
   const sample = 'Hello, 世界 🌏 <b>&"x"</b>\n2 行目';
@@ -154,6 +155,39 @@ describe('検索', () => {
     assert.equal(editDistance('contct', 'contact'), 1);
     assert.equal(editDistance('same', 'same'), 0);
     assert.equal(editDistance('', 'abc'), 3);
+  });
+});
+
+describe('今日の一言の覚え書き', () => {
+  // 2026-12-02 12:00（日本時間）
+  const noon = Date.UTC(2026, 11, 2, 3, 0, 0);
+  const minutes = (n) => n * 60 * 1000;
+
+  test('取得から 1 時間以内なら、問い合わせずに使う', () => {
+    assert.equal(isFreshWord({ text: '一日頑張ろう', at: noon }, noon), true);
+    assert.equal(isFreshWord({ text: '一日頑張ろう', at: noon }, noon + minutes(59)), true);
+    assert.equal(isFreshWord({ text: '一日頑張ろう', at: noon }, noon + WORD_TTL_MS), false);
+    assert.equal(isFreshWord({ text: '一日頑張ろう', at: noon }, noon + minutes(600)), false);
+  });
+
+  test('日付（日本時間）が変わったら、1 時間以内でも取り直す', () => {
+    const lateNight = Date.UTC(2026, 11, 2, 14, 40, 0);    // 日本時間 23:40
+    assert.equal(isFreshWord({ text: 'A', at: lateNight }, lateNight + minutes(10)), true);    // 23:50
+    assert.equal(isFreshWord({ text: 'A', at: lateNight }, lateNight + minutes(30)), false);   // 翌日 0:10
+  });
+
+  test('時計が巻き戻っているとき（未来の時刻で保存されている）は使わない', () => {
+    assert.equal(isFreshWord({ text: 'A', at: noon + minutes(5) }, noon), false);
+  });
+
+  test('壊れた値は使わない。古くても形が正しければ「前回の言葉」としては使える', () => {
+    for (const broken of [null, undefined, 'text', 42, [], {}, { text: '', at: noon }, { text: 'A' }, { text: 'A', at: '2026' }, { text: 'A', at: NaN }, { text: 5, at: noon }, { text: 'あ'.repeat(501), at: noon }]) {
+      assert.equal(isSavedWord(broken), false, JSON.stringify(broken));
+      assert.equal(isFreshWord(broken, noon), false, JSON.stringify(broken));
+    }
+    const old = { text: '昨日の言葉', at: noon - minutes(60 * 30) };
+    assert.equal(isSavedWord(old), true);
+    assert.equal(isFreshWord(old, noon), false);
   });
 });
 

@@ -1,20 +1,40 @@
 /* HOME — 今日の一言、作品の抜粋、最近の活動 */
-import { $, $$, el, config, timeAgo, fetchWithTimeout } from '../lib/util.js';
+import { $, $$, el, config, store, timeAgo, fetchWithTimeout } from '../lib/util.js';
 import { scramble } from '../lib/fx.js';
 import { getWorksDocument } from '../lib/sitedata.js';
 import { getEvents } from '../lib/github.js';
+import { isSavedWord, isFreshWord } from '../lib/word.js';
 
-/* 今日の一言（Google Apps Script が {"text": "..."} を返す） */
+/* 今日の一言（Google Apps Script が {"text": "..."} を返す）
+ *   - 取得できた言葉は 1 時間このブラウザに覚えておき、その間は問い合わせない
+ *   - 返事が来ないときは 1 回だけやり直す
+ *   - それでも取れなければ、前に取れた言葉があればそれを出す
+ */
+const WORD_TIMEOUT_MS = 7000;
+
+async function fetchWord() {
+  const response = await fetchWithTimeout(config.wordEndpoint, {}, WORD_TIMEOUT_MS);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  return data && data.text ? String(data.text) : '';
+}
+
 async function loadTodaysWord() {
   const target = $('#todays-word-text');
   if (!target || !config.wordEndpoint) return;
+  const show = (text) => scramble(target, { text, duration: 800 });
+
+  const saved = store.get('word', null);
+  if (isFreshWord(saved)) { show(saved.text); return; }
+
   try {
-    const response = await fetchWithTimeout(config.wordEndpoint, {}, 15000);
-    const data = await response.json();
-    scramble(target, { text: data.text ? String(data.text) : 'No Message', duration: 800 });
+    const text = await fetchWord().catch(() => fetchWord());
+    if (text) store.set('word', { text, at: Date.now() });
+    show(text || 'No Message');
   } catch (error) {
     console.error('今日の一言を取得できませんでした:', error);
-    target.textContent = 'Data Error';
+    if (isSavedWord(saved)) show(saved.text);
+    else target.textContent = 'Data Error';
   }
 }
 
