@@ -1,11 +1,11 @@
 # @SHØJI
 
-> IT科高校生 @SHØJI のプロフィールサイト。特技は Offensive Security・WEB開発・効率化ツール開発。作った作品の紹介と、お仕事の依頼フォームがあります。
+> 元IT科高校生 @SHØJI のプロフィールサイト。特技は Offensive Security・WEB開発・効率化ツール開発。作った作品の紹介と、お仕事の依頼フォームがあります。
 
 ## プロフィール
 
 - 名前: @SHØJI
-- 職業: IT科高校生
+- 職業: 元IT科高校生
 - 特技: Offensive Security・WEB開発・効率化ツール開発
 - 使用言語: Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など
 - 好きなOS: Kali Linux
