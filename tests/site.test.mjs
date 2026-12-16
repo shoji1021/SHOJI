@@ -31,7 +31,14 @@ function walk(dir, filter, found = []) {
 }
 
 const htmlFiles = walk('', (file) => file.endsWith('.html')).filter((file) => !file.startsWith('google'));
-const pages = htmlFiles.filter((file) => !file.startsWith('v1/')); // v1 は旧バージョンの保存版なので、新しい決まりの対象外
+// 共通の枠（<site-header> と共通の CSS・JavaScript）を使わず、単独で完結させたページのフォルダ。
+// こういうページを増やすときは、ここに足す。
+const STANDALONE = [
+  'manual-handover/' // スクリプトを一切読み込まない専用の CSP（_headers）で配信している
+];
+const standalonePages = htmlFiles.filter((file) => STANDALONE.some((dir) => file.startsWith(dir)));
+// 共通の枠を使うページ。v1 は旧バージョンの保存版なので、新しい決まりの対象外
+const pages = htmlFiles.filter((file) => !file.startsWith('v1/') && !standalonePages.includes(file));
 const jsFiles = walk('assets/js', (file) => file.endsWith('.js'));
 
 describe('ページの基本', () => {
@@ -51,11 +58,15 @@ describe('ページの基本', () => {
     });
   }
 
+  const assertDescriptionAndHeading = (html) => {
+    assert.match(html, /<meta name="description" content="[^"]{10,}">/, 'description');
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'h1 はページに 1 つ');
+  };
+
   for (const file of pages) {
     test(`${file}: 説明文・見出し・共通の枠`, () => {
       const html = read(file);
-      assert.match(html, /<meta name="description" content="[^"]{10,}">/, 'description');
-      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'h1 はページに 1 つ');
+      assertDescriptionAndHeading(html);
       assert.match(html, /<body data-page="[a-z0-9]+"/, 'body の data-page');
       assert.match(html, /<site-header>/, '<site-header>');
       assert.match(html, /<site-footer><\/site-footer>/, '<site-footer>');
@@ -63,6 +74,12 @@ describe('ページの基本', () => {
       for (const asset of ['/assets/css/base.css', '/assets/js/config.js', '/assets/js/matrix.js', '/assets/js/chrome.js', '/assets/js/main.js']) {
         assert.ok(html.includes(asset), `${asset} を読み込んでいる`);
       }
+    });
+  }
+
+  for (const file of standalonePages) {
+    test(`${file}: 説明文・見出し`, () => {
+      assertDescriptionAndHeading(read(file));
     });
   }
 });
@@ -99,15 +116,24 @@ describe('リンク切れがない', () => {
     return existsSync(target) && statSync(target).isFile();
   };
 
+  // ページから見た相対パスを、サイトの中の絶対パスに直す
+  //（例: manual-handover/index.html の ./styles.css → /manual-handover/styles.css）
+  const fromPage = (file, url) => new URL(url, `https://shoji.pages.dev/${file}`).pathname;
+
   for (const file of htmlFiles) {
     test(file, () => {
       const html = read(file).replace(/<!--[\s\S]*?-->/g, '');
       const urls = [...html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
       assert.ok(urls.length > 0);
       for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
-      // サイト内は / から始まる絶対パスで書く（ページの階層が違っても壊れないように）
       const relative = [...html.matchAll(/\s(?:href|src)="(?!\/|https?:|#|mailto:)([^"]+)"/g)].map((match) => match[1]);
-      assert.deepEqual(relative, [], '相対パスのリンク');
+      if (standalonePages.includes(file)) {
+        // 単独のページは相対パスで書いてよい。参照先が実在することを確かめる
+        for (const url of relative) assert.ok(resolves(fromPage(file, url)), `${url} が見つかりません`);
+      } else {
+        // 共通の枠を使うページは / から始まる絶対パスで書く（ページの階層が違っても壊れないように）
+        assert.deepEqual(relative, [], '相対パスのリンク');
+      }
     });
   }
 
@@ -126,7 +152,7 @@ describe('リンク切れがない', () => {
     const locs = [...read('sitemap.xml').matchAll(/<loc>https:\/\/shoji\.pages\.dev(\/[^<]*)<\/loc>/g)].map((match) => match[1]);
     assert.ok(locs.length >= 10);
     for (const loc of locs) assert.ok(resolves(loc), `${loc} が見つかりません`);
-    for (const file of pages) {
+    for (const file of [...pages, ...standalonePages]) {
       if (/noindex/.test(read(file))) continue;
       const url = file === 'index.html' ? '/' : `/${file.replace(/index\.html$/, '')}`;
       assert.ok(locs.includes(url), `${url} が sitemap.xml にありません`);
