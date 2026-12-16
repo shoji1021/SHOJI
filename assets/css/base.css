@@ -143,6 +143,9 @@ kbd {
 }
 .muted { color: var(--muted); }
 .center { text-align: center; }
+/* 語のかたまり。行に入りきらないときは、かたまりごと次の行へ送る
+   （かたまりが 1 行より長いときだけ、その中で折り返す） */
+.phrase { display: inline-block; }
 [hidden] { display: none !important; }
 
 /* ============================== header ============================== */

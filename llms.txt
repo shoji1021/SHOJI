@@ -9,7 +9,7 @@
 - 特技: Offensive Security・WEB開発・効率化ツール開発
 - 使用言語: Python, Java, Rust, PHP, TypeScript, JavaScript, HTML, CSS など
 - 好きなOS: Kali Linux
-- 所属: 茨城県立IT未来高等学校（2期生）情報システム部（2代目部長） → S高等学校（6期生）
+- 所属: 茨城県立IT未来高等学校（2期生）情報システム部（2代目部長） → 3年次11月から転入学 → S高等学校（6期生）
 - GitHub: https://github.com/shoji1021
 - X: https://x.com/i_amshoji_1021
 
