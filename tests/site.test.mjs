@@ -31,7 +31,18 @@ function walk(dir, filter, found = []) {
 }
 
 const htmlFiles = walk('', (file) => file.endsWith('.html')).filter((file) => !file.startsWith('google'));
-const pages = htmlFiles.filter((file) => !file.startsWith('v1/')); // v1 は旧バージョンの保存版なので、新しい決まりの対象外
+
+// サイト共通の決まり（共通のヘッダー・フッター・スクリプトを使う、サイト内のリンクは / から始める）の対象外にする、独立したページ。
+// 対象外にするのはこの決まりだけで、言語・viewport・title、CSP に反する書き方、リンク切れ、sitemap.xml は、ほかのページと同じように調べる
+const STANDALONE = [
+  // 旧バージョンの保存版
+  'v1/',
+  // サイト本体とは別のデザイン（Tiny Tool Shop）で作ったページ。専用の styles.css と、_headers の専用の CSP（script-src 'none'）を持ち、
+  // 共通のヘッダーやスクリプトは意図して使っていない
+  'manual-handover/'
+];
+const isStandalone = (file) => STANDALONE.some((dir) => file.startsWith(dir));
+const pages = htmlFiles.filter((file) => !isStandalone(file)); // サイト共通の決まりに従うページ
 const jsFiles = walk('assets/js', (file) => file.endsWith('.js'));
 
 describe('ページの基本', () => {
@@ -63,6 +74,15 @@ describe('ページの基本', () => {
       for (const asset of ['/assets/css/base.css', '/assets/js/config.js', '/assets/js/matrix.js', '/assets/js/chrome.js', '/assets/js/main.js']) {
         assert.ok(html.includes(asset), `${asset} を読み込んでいる`);
       }
+    });
+  }
+
+  // 独立したページは共通の枠を使わない。それでも、検索結果に出すページ（noindex でないもの）には、説明文と見出しが同じように要る
+  for (const file of htmlFiles.filter((file) => isStandalone(file) && !/noindex/.test(read(file)))) {
+    test(`${file}: 説明文・見出し`, () => {
+      const html = read(file);
+      assert.match(html, /<meta name="description" content="[^"]{10,}">/, 'description');
+      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'h1 はページに 1 つ');
     });
   }
 });
@@ -98,6 +118,12 @@ describe('リンク切れがない', () => {
     if (clean.endsWith('/')) return existsSync(path.join(target, 'index.html'));
     return existsSync(target) && statSync(target).isFile();
   };
+  // 相対パスの参照先があるか。ブラウザと同じように、そのファイルのあるディレクトリを基準に解決する
+  const resolvesFrom = (file, url) => {
+    const page = new URL(file, 'https://shoji.pages.dev/');
+    const target = new URL(url, page);
+    return target.origin === page.origin && resolves(target.pathname);
+  };
 
   for (const file of htmlFiles) {
     test(file, () => {
@@ -105,9 +131,14 @@ describe('リンク切れがない', () => {
       const urls = [...html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
       assert.ok(urls.length > 0);
       for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
-      // サイト内は / から始まる絶対パスで書く（ページの階層が違っても壊れないように）
       const relative = [...html.matchAll(/\s(?:href|src)="(?!\/|https?:|#|mailto:)([^"]+)"/g)].map((match) => match[1]);
-      assert.deepEqual(relative, [], '相対パスのリンク');
+      if (isStandalone(file)) {
+        // 独立したページは相対パスで書いてよい。禁止しない代わりに、参照先があることを確かめる
+        for (const url of relative) assert.ok(resolvesFrom(file, url), `${url} が見つかりません`);
+      } else {
+        // サイト内は / から始まる絶対パスで書く（ページの階層が違っても壊れないように）
+        assert.deepEqual(relative, [], '相対パスのリンク');
+      }
     });
   }
 
@@ -126,7 +157,8 @@ describe('リンク切れがない', () => {
     const locs = [...read('sitemap.xml').matchAll(/<loc>https:\/\/shoji\.pages\.dev(\/[^<]*)<\/loc>/g)].map((match) => match[1]);
     assert.ok(locs.length >= 10);
     for (const loc of locs) assert.ok(resolves(loc), `${loc} が見つかりません`);
-    for (const file of pages) {
+    // 独立したページも、検索結果に出すなら載せる
+    for (const file of htmlFiles) {
       if (/noindex/.test(read(file))) continue;
       const url = file === 'index.html' ? '/' : `/${file.replace(/index\.html$/, '')}`;
       assert.ok(locs.includes(url), `${url} が sitemap.xml にありません`);
