@@ -32,8 +32,11 @@ function walk(dir, filter, found = []) {
 
 const htmlFiles = walk('', (file) => file.endsWith('.html')).filter((file) => !file.startsWith('google'));
 
-// サイト共通の決まり（共通のヘッダー・フッター・スクリプトを使う、サイト内のリンクは / から始める）の対象外にする、独立したページ。
-// 対象外にするのはこの決まりだけで、言語・viewport・title、CSP に反する書き方、リンク切れ、sitemap.xml は、ほかのページと同じように調べる
+// サイト共通の決まりの対象外にする、独立したページ。対象外にするのは次の 3 つだけ
+//   - 共通の枠（共通のヘッダー・フッター・CSS・スクリプトと、その前提になる data-page・#main）を使うこと
+//   - サイト内のリンクを / から始めること（相対パスで書いてよい）
+//   - 検索結果に出さないページ（noindex）に、説明文と 1 つだけの h1 があること
+// 言語・viewport・title、CSP に反する書き方、リンク切れ、sitemap.xml は、ほかのページと同じように調べる
 const STANDALONE = [
   // 旧バージョンの保存版
   'v1/',
@@ -43,6 +46,8 @@ const STANDALONE = [
 ];
 const isStandalone = (file) => STANDALONE.some((dir) => file.startsWith(dir));
 const pages = htmlFiles.filter((file) => !isStandalone(file)); // サイト共通の決まりに従うページ
+// 検索結果に出さないページか。本文に noindex という単語があるだけでは当てはまらないように、robots の meta で見分ける
+const isNoindex = (file) => /<meta name="robots" content="[^"]*noindex/.test(read(file));
 const jsFiles = walk('assets/js', (file) => file.endsWith('.js'));
 
 describe('ページの基本', () => {
@@ -78,7 +83,7 @@ describe('ページの基本', () => {
   }
 
   // 独立したページは共通の枠を使わない。それでも、検索結果に出すページ（noindex でないもの）には、説明文と見出しが同じように要る
-  for (const file of htmlFiles.filter((file) => isStandalone(file) && !/noindex/.test(read(file)))) {
+  for (const file of htmlFiles.filter((file) => isStandalone(file) && !isNoindex(file))) {
     test(`${file}: 説明文・見出し`, () => {
       const html = read(file);
       assert.match(html, /<meta name="description" content="[^"]{10,}">/, 'description');
@@ -129,9 +134,9 @@ describe('リンク切れがない', () => {
     test(file, () => {
       const html = read(file).replace(/<!--[\s\S]*?-->/g, '');
       const urls = [...html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
-      assert.ok(urls.length > 0);
-      for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
       const relative = [...html.matchAll(/\s(?:href|src)="(?!\/|https?:|#|mailto:)([^"]+)"/g)].map((match) => match[1]);
+      assert.ok(urls.length + relative.length > 0);
+      for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
       if (isStandalone(file)) {
         // 独立したページは相対パスで書いてよい。禁止しない代わりに、参照先があることを確かめる
         for (const url of relative) assert.ok(resolvesFrom(file, url), `${url} が見つかりません`);
@@ -159,7 +164,7 @@ describe('リンク切れがない', () => {
     for (const loc of locs) assert.ok(resolves(loc), `${loc} が見つかりません`);
     // 独立したページも、検索結果に出すなら載せる
     for (const file of htmlFiles) {
-      if (/noindex/.test(read(file))) continue;
+      if (isNoindex(file)) continue;
       const url = file === 'index.html' ? '/' : `/${file.replace(/index\.html$/, '')}`;
       assert.ok(locs.includes(url), `${url} が sitemap.xml にありません`);
     }
