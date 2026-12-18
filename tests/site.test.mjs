@@ -124,9 +124,10 @@ describe('リンク切れがない', () => {
     test(file, () => {
       const html = read(file).replace(/<!--[\s\S]*?-->/g, '');
       const urls = [...html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((match) => match[1]);
-      assert.ok(urls.length > 0);
-      for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
       const relative = [...html.matchAll(/\s(?:href|src)="(?!\/|https?:|#|mailto:)([^"]+)"/g)].map((match) => match[1]);
+      // 相対パスだけで書いた単独のページも通るように、相対パスも数える
+      assert.ok(urls.length + relative.length > 0);
+      for (const url of urls) assert.ok(resolves(url), `${url} が見つかりません`);
       if (standalonePages.includes(file)) {
         // 単独のページは相対パスで書いてよい。参照先が実在することを確かめる
         for (const url of relative) assert.ok(resolves(fromPage(file, url)), `${url} が見つかりません`);
@@ -153,7 +154,8 @@ describe('リンク切れがない', () => {
     assert.ok(locs.length >= 10);
     for (const loc of locs) assert.ok(resolves(loc), `${loc} が見つかりません`);
     for (const file of [...pages, ...standalonePages]) {
-      if (/noindex/.test(read(file))) continue;
+      // noindex かどうかは robots の meta で見分ける（本文に noindex と書いただけのページを、対象から外さないように）
+      if (/<meta name="robots" content="[^"]*noindex/.test(read(file))) continue;
       const url = file === 'index.html' ? '/' : `/${file.replace(/index\.html$/, '')}`;
       assert.ok(locs.includes(url), `${url} が sitemap.xml にありません`);
     }
